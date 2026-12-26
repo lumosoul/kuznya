@@ -237,9 +237,9 @@ func TestMacIntel(t *testing.T) {
 // Виртуальная машина: контроллера у диска нет, вид памяти неизвестен.
 func TestMacVirtual(t *testing.T) {
 	const prof = `{"SPHardwareDataType":[{"machine_name":"Apple Virtual Machine 1"}],"SPMemoryDataType":[{"dimm_manufacturer":"unknown","dimm_type":"unknown","SPMemoryDataType":"7 GB"}],"SPNVMeDataType":[],"SPSerialATADataType":[],
-	 "SPStorageDataType":[{"_name":"Macintosh HD - Data","bsd_name":"disk3s5","file_system":"APFS","free_space_in_bytes":100000000000,"mount_point":"/System/Volumes/Data","physical_drive":{"device_name":"VirtIO Block Media","is_internal_disk":"yes","medium_type":"ssd","protocol":"PCI-Express"},"size_in_bytes":300000000000},
-	  {"_name":"Macintosh HD","bsd_name":"disk3s1s1","file_system":"APFS","free_space_in_bytes":100000000000,"mount_point":"/","physical_drive":{"device_name":"VirtIO Block Media","is_internal_disk":"yes","medium_type":"ssd","protocol":"PCI-Express"},"size_in_bytes":300000000000},
-	  {"_name":"Образ","mount_point":"/Volumes/Y","physical_drive":{"device_name":"Disk Image","is_internal_disk":"no"},"size_in_bytes":1}]}`
+	 "SPStorageDataType":[{"_name":"Data","bsd_name":"disk2s5","file_system":"APFS","free_space_in_bytes":102879830016,"mount_point":"/System/Volumes/Data","physical_drive":{"is_internal_disk":"yes","media_name":"AppleAPFSMedia","medium_type":"ssd"},"size_in_bytes":343073095680},
+	  {"_name":"Cryptex","bsd_name":"disk4s1","file_system":"Case-sensitive APFS","free_space_in_bytes":22228992,"mount_point":"/System/Library/AssetsV2/x","physical_drive":{"device_name":"Disk Image","is_internal_disk":"no","protocol":"Disk Image"},"size_in_bytes":545259520},
+	  {"_name":"Macintosh HD","bsd_name":"disk2s1s1","file_system":"APFS","free_space_in_bytes":102879830016,"mount_point":"/","physical_drive":{"is_internal_disk":"yes","media_name":"AppleAPFSMedia","medium_type":"ssd"},"size_in_bytes":343073095680}]}`
 	inv, err := newDarwinProbe(commands(map[string]string{"sysctl hw machdep": "hw.model: VirtualMac2,1\nhw.memsize: 7516192768\nmachdep.cpu.brand_string: Apple M1 (Virtual)", "system_profiler": prof})).Inventory(t.Context())
 	if err != nil {
 		t.Fatal(err)

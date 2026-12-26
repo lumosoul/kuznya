@@ -355,11 +355,12 @@ func (p *darwinProbe) disks(ctx context.Context, sp map[string][]map[string]any)
 			add(d, "SATA", hw.Link{SATA: float64(posNum(strings.Fields(str(c, "spsata_negotiatedlinkspeed") + " 0")[0]).Or(0))})
 		}
 	}
-	// Диск виртуальной машины система показывает только через его разделы.
+	// Диск виртуальной машины система показывает только через его разделы и
+	// часто не называет.
 	for _, v := range sp["SPStorageDataType"] {
 		pd, _ := v["physical_drive"].(map[string]any)
-		if name := str(pd, "device_name"); len(out) == 0 && name != "" && str(pd, "is_internal_disk") == "yes" {
-			x := hw.Disk{Device: "/dev/disk0", Model: name, Bus: str(pd, "protocol"), Kind: hw.SATASSD, Smart: hw.NoSmart(), Mounts: []hw.Mount{}}
+		if len(out) == 0 && str(pd, "is_internal_disk") == "yes" {
+			x := hw.Disk{Device: "/dev/disk0", Model: firstNonEmpty(str(pd, "device_name"), "Встроенный диск"), Bus: str(pd, "protocol"), Kind: hw.SATASSD, Smart: hw.NoSmart(), Mounts: []hw.Mount{}}
 			if strings.EqualFold(str(pd, "medium_type"), "rotational") {
 				x.Kind = hw.HDD
 			}

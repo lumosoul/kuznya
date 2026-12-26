@@ -32,7 +32,7 @@ var ErrTemporary = errors.New(temporaryText())
 
 func temporaryText() string {
 	if runtime.GOOS == "darwin" {
-		return "macOS запустила временную копию программы. Перенесите Kuznya в «Программы», выполните в Терминале команду xattr -dr com.apple.quarantine /Applications/Kuznya.app, откройте программу снова и включите сбор"
+		return "macOS запустила временную копию программы. Поставьте «Кузню» установщиком Kuznya.pkg, откройте её из «Программ» и включите сбор снова"
 	}
 	return "программа запущена из временной копии. Распакуйте архив или перенесите её в постоянную папку, откройте оттуда и включите сбор снова"
 }
