@@ -34,7 +34,7 @@ if [ "$(uname -s)" = Darwin ]; then
 	codesign --verify --strict --verbose=2 $app
 	ok "приложение в «Программах», подпись цела"
 	$app/Contents/MacOS/kuznya version
-	[ "$(defaults read $app/Contents/Info CFBundleDisplayName)" = Кузня ]
+	[ "$(plutil -extract CFBundleDisplayName raw $app/Contents/Info.plist)" = Кузня ]
 	ok "имя под значком"
 	open $app
 	wait_window "$data" || fail "программа не открылась"
