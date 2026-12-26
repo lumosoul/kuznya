@@ -8,9 +8,21 @@ bin=$HOME/.local/bin/kuznya
 entry=$data/applications/kuznya.desktop
 icon=$data/icons/hicolor/scalable/apps/kuznya.svg
 
+# Закрывает программу вместе с её окном и ждёт, пока они завершатся: до этого
+# браузер ещё пишет в свою папку, и удалить её нельзя.
+stop() {
+	pkill -u "$(id -u)" -x kuznya || return 0
+	for _ in 1 2 3 4 5 6 7 8 9 10; do
+		sleep 1
+		pgrep -u "$(id -u)" -x kuznya >/dev/null || pgrep -u "$(id -u)" -f "$1/window" >/dev/null || return 0
+	done
+}
+
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/kuznya
 if [ "$1" = --remove ]; then
+	stop "$cache"
 	rm -f "$bin" "$entry" "$icon" "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/kuznya-collect.desktop"
-	rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/kuznya"
+	rm -rf "$cache"
 	echo "«Кузня» удалена. Записанная статистика осталась в папке $data/kuznya."
 	exit 0
 fi

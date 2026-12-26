@@ -53,6 +53,7 @@ if [ "$(uname -s)" = Darwin ]; then
 	ok "программа открылась сама"
 	sh "$dist/install.sh" --remove
 	[ ! -e $app ]
+	[ ! -e "$HOME/Library/Caches/kuznya" ]
 	[ -d "$data" ]
 	ok "программа удалена, статистика осталась"
 	exit
@@ -78,6 +79,7 @@ if command -v google-chrome >/dev/null; then
 	sleep 20
 	DISPLAY=:77 import -window root "$shots/после-установки.png"
 	pkill -x kuznya
+	sleep 3
 fi
 sudo apt-get remove -y -qq kuznya >/dev/null
 [ ! -e /usr/bin/kuznya ]
@@ -96,7 +98,13 @@ sh "$dist/install.sh"
 ok "установка одной командой"
 desktop-file-validate "$HOME/.local/share/applications/kuznya.desktop"
 "$HOME/.local/bin/kuznya" version
+if command -v google-chrome >/dev/null; then
+	DISPLAY=:77 "$HOME/.local/bin/kuznya" &
+	wait_window "$data" || fail "программа не открылась после установки командой"
+	ok "программа открылась"
+fi
 sh "$dist/install.sh" --remove
+[ ! -e "$HOME/.cache/kuznya" ]
 [ ! -e "$HOME/.local/bin/kuznya" ]
 [ ! -e "$HOME/.local/share/applications/kuznya.desktop" ]
 ok "программа удалена"
