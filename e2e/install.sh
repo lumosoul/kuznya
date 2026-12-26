@@ -10,6 +10,7 @@ shots=$(cd "$(dirname "$0")" && pwd)/shots
 mkdir -p "$shots"
 export KUZNYA_BASE=file://$dist
 
+trap 'echo "Не выполнено: строка $LINENO" >&2' ERR
 ok() { echo "✓ $1"; }
 fail() {
 	echo "Не выполнено: $1" >&2
@@ -29,26 +30,31 @@ wait_window() {
 if [ "$(uname -s)" = Darwin ]; then
 	app=/Applications/Kuznya.app
 	data="$HOME/Library/Application Support/Kuznya"
-	pkgutil --check-signature "$dist/Kuznya.pkg" || true
 	sudo installer -pkg "$dist/Kuznya.pkg" -target /
-	codesign --verify --strict --verbose=2 $app && ok "приложение в «Программах», подпись цела"
+	codesign --verify --strict --verbose=2 $app
+	ok "приложение в «Программах», подпись цела"
 	$app/Contents/MacOS/kuznya version
-	[ "$(defaults read $app/Contents/Info CFBundleDisplayName)" = Кузня ] && ok "имя под значком"
+	[ "$(defaults read $app/Contents/Info CFBundleDisplayName)" = Кузня ]
+	ok "имя под значком"
 	open $app
 	wait_window "$data" || fail "программа не открылась"
 	ok "программа открылась из «Программ»"
 	sleep 20
 	screencapture -x "$shots/после-установки.png" || true
-	sudo installer -pkg "$dist/Kuznya.pkg" -target / && ok "обновление поверх работающей программы"
+	sudo installer -pkg "$dist/Kuznya.pkg" -target /
+	ok "обновление поверх работающей программы"
 	sudo rm -rf $app
 	rm -f "$data/running.json"
 
-	sh "$dist/install.sh" && ok "установка одной командой"
+	sh "$dist/install.sh"
+	ok "установка одной командой"
 	codesign --verify --strict $app
 	wait_window "$data" || fail "программа не открылась после установки командой"
 	ok "программа открылась сама"
 	sh "$dist/install.sh" --remove
-	[ ! -e $app ] && [ -d "$data" ] && ok "программа удалена, статистика осталась"
+	[ ! -e $app ]
+	[ -d "$data" ]
+	ok "программа удалена, статистика осталась"
 	exit
 fi
 
@@ -60,7 +66,8 @@ data=$HOME/.local/share/kuznya
 sudo apt-get update -qq
 sudo apt-get install -y -qq desktop-file-utils xvfb imagemagick "$dist/kuznya-$deb.deb" >/dev/null
 ok "пакет .deb установлен"
-desktop-file-validate /usr/share/applications/kuznya.desktop && ok "ярлык в меню программ"
+desktop-file-validate /usr/share/applications/kuznya.desktop
+ok "ярлык в меню программ"
 [ "$(command -v kuznya)" = /usr/bin/kuznya ]
 kuznya version
 if command -v google-chrome >/dev/null; then
@@ -73,15 +80,23 @@ if command -v google-chrome >/dev/null; then
 	pkill -x kuznya
 fi
 sudo apt-get remove -y -qq kuznya >/dev/null
-[ ! -e /usr/bin/kuznya ] && [ ! -e /usr/share/applications/kuznya.desktop ] && ok "пакет .deb удалён"
+[ ! -e /usr/bin/kuznya ]
+[ ! -e /usr/share/applications/kuznya.desktop ]
+ok "пакет .deb удалён"
 
 docker run --rm -v "$dist:/dist:ro" fedora:latest sh -ec "
 	dnf install -y -q --setopt=install_weak_deps=False /dist/kuznya-$rpm.rpm >/dev/null 2>&1
-	test -f /usr/share/applications/kuznya.desktop && kuznya version
-	dnf remove -y -q kuznya >/dev/null 2>&1 && test ! -e /usr/bin/kuznya" && ok "пакет .rpm ставится и удаляется в Fedora"
+	test -f /usr/share/applications/kuznya.desktop
+	kuznya version
+	dnf remove -y -q kuznya >/dev/null 2>&1
+	test ! -e /usr/bin/kuznya"
+ok "пакет .rpm ставится и удаляется в Fedora"
 
-sh "$dist/install.sh" && ok "установка одной командой"
+sh "$dist/install.sh"
+ok "установка одной командой"
 desktop-file-validate "$HOME/.local/share/applications/kuznya.desktop"
 "$HOME/.local/bin/kuznya" version
 sh "$dist/install.sh" --remove
-[ ! -e "$HOME/.local/bin/kuznya" ] && [ ! -e "$HOME/.local/share/applications/kuznya.desktop" ] && ok "программа удалена"
+[ ! -e "$HOME/.local/bin/kuznya" ]
+[ ! -e "$HOME/.local/share/applications/kuznya.desktop" ]
+ok "программа удалена"

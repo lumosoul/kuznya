@@ -172,10 +172,15 @@ kuznya collect                     собирать статистику без 
 
 ```sh
 go build ./cmd/kuznya              # программа для этого компьютера
-go run ./cmd/release               # архивы для всех систем в папке dist
 go test ./...                      # проверки, несколько секунд нагружают компьютер
 node --test e2e/window.test.mjs    # проверки окна: Node 22+ и Chrome или Edge
+go run ./cmd/release               # установщики и архивы в папке dist
 ```
+
+Установщику Windows нужна ещё программа `makensis`, а установщик macOS
+собирается только на Mac. Новый выпуск выходит сам, если отправить метку
+(`git tag v1.0.1 && git push origin v1.0.1`): GitHub соберёт все файлы, проверит
+установку на настоящих системах и опубликует их.
 
 Интерфейс собирается командами `npm ci --prefix web` и `npm run build --prefix
 web`. Посмотреть его на вымышленных компьютерах можно без своего железа:
@@ -191,4 +196,4 @@ web`. Посмотреть его на вымышленных компьютер
 | `internal/journal`, `internal/autostart` | статистика и сбор в фоне |
 | `web/src` | интерфейс |
 | `cmd/marketbuild`, `data` | сборка каталога рынка |
-| `cmd/release`, `packaging` | сборка архивов |
+| `cmd/release`, `packaging`, `install.sh` | сборка установщиков и архивов |

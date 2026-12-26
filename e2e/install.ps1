@@ -41,10 +41,12 @@ $time = [Diagnostics.Stopwatch]::StartNew()
 $p = Start-Process $Setup -PassThru
 Assert ($p.WaitForExit(60000)) 'установка завершилась сама, без вопросов'
 Assert ($p.ExitCode -eq 0) "код установщика 0, заняло $([int]$time.Elapsed.TotalSeconds) с"
-$shell = New-Object -ComObject WScript.Shell
+# WScript.Shell не открывает ярлыки с кириллицей в имени, Проводник открывает.
+$shell = New-Object -ComObject Shell.Application
 foreach ($l in $links) {
 	Assert (Test-Path $l) "ярлык $l"
-	Assert ($shell.CreateShortcut($l).TargetPath -eq (Join-Path $dir 'Kuznya.exe')) 'ярлык ведёт к программе'
+	$to = $shell.NameSpace((Split-Path $l)).ParseName((Split-Path $l -Leaf)).GetLink.Path
+	Assert ((Get-Item $to).FullName -eq (Get-Item (Join-Path $dir 'Kuznya.exe')).FullName) "ярлык ведёт к программе: $to"
 }
 $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }
 $says = & (Join-Path $dir 'kuznya-cli.exe') version
