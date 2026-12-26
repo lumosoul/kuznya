@@ -1,0 +1,129 @@
+class,brand,family,capacity_gb,seq_read_mb,seq_write_mb,tbw_tb,source_url
+sata_ssd,Samsung,850 EVO,120,540,520,75,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,850 EVO,250,540,520,75,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,850 EVO,500,540,520,150,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,850 EVO,1000,540,520,150,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,850 EVO,2000,540,520,300,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,850 EVO,4000,540,520,300,https://docs.rs-online.com/65ba/0900766b8159b4aa.pdf
+sata_ssd,Samsung,860 EVO,250,550,520,150,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_EVO_Data_Sheet_Rev1.pdf
+sata_ssd,Samsung,860 EVO,500,550,520,300,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_EVO_Data_Sheet_Rev1.pdf
+sata_ssd,Samsung,860 EVO,1000,550,520,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_EVO_Data_Sheet_Rev1.pdf
+sata_ssd,Samsung,860 EVO,2000,550,520,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_EVO_Data_Sheet_Rev1.pdf
+sata_ssd,Samsung,860 EVO,4000,550,520,2400,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_EVO_Data_Sheet_Rev1.pdf
+sata_ssd,Samsung,870 EVO,250,560,530,150,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf
+sata_ssd,Samsung,870 EVO,500,560,530,300,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf
+sata_ssd,Samsung,870 EVO,1000,560,530,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf
+sata_ssd,Samsung,870 EVO,2000,560,530,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf
+sata_ssd,Samsung,870 EVO,4000,560,530,2400,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf
+sata_ssd,Samsung,870 QVO,1000,560,530,360,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_QVO_Data_Sheet_Rev1.1_10129514052310.pdf
+sata_ssd,Samsung,870 QVO,2000,560,530,720,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_QVO_Data_Sheet_Rev1.1_10129514052310.pdf
+sata_ssd,Samsung,870 QVO,4000,560,530,1440,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_QVO_Data_Sheet_Rev1.1_10129514052310.pdf
+sata_ssd,Samsung,870 QVO,8000,560,530,2880,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_QVO_Data_Sheet_Rev1.1_10129514052310.pdf
+sata_ssd,Samsung,860 PRO,256,560,530,300,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_PRO_Data_Sheet_Rev1_1_10129514061335.pdf
+sata_ssd,Samsung,860 PRO,512,560,530,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_PRO_Data_Sheet_Rev1_1_10129514061335.pdf
+sata_ssd,Samsung,860 PRO,1024,560,530,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_PRO_Data_Sheet_Rev1_1_10129514061335.pdf
+sata_ssd,Samsung,860 PRO,2048,560,530,2400,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_PRO_Data_Sheet_Rev1_1_10129514061335.pdf
+sata_ssd,Samsung,860 PRO,4096,560,530,4800,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_860_PRO_Data_Sheet_Rev1_1_10129514061335.pdf
+sata_ssd,Samsung,840 EVO,120,540,410,,https://cdn.inet.se/pdf/4304587_0.pdf
+sata_ssd,Samsung,840 EVO,250,540,520,,https://cdn.inet.se/pdf/4304587_0.pdf
+sata_ssd,Samsung,840 EVO,500,540,520,,https://cdn.inet.se/pdf/4304587_0.pdf
+sata_ssd,Samsung,840 EVO,750,540,520,,https://cdn.inet.se/pdf/4304587_0.pdf
+sata_ssd,Samsung,840 EVO,1000,540,520,,https://cdn.inet.se/pdf/4304587_0.pdf
+sata_ssd,Crucial,MX500,250,560,510,100,https://www.storagereview.com/review/crucial-mx500-ssd-review
+sata_ssd,Crucial,MX500,500,560,510,180,https://www.storagereview.com/review/crucial-mx500-ssd-review
+sata_ssd,Crucial,MX500,1000,560,510,360,https://www.storagereview.com/review/crucial-mx500-ssd-review
+sata_ssd,Crucial,MX500,2000,560,510,700,https://www.storagereview.com/review/crucial-mx500-ssd-review
+sata_ssd,Crucial,BX500,240,540,500,80,https://www.simms.co.uk/PDFS/Products/SSD/crucial_bx500_datasheet.pdf
+sata_ssd,Crucial,BX500,480,540,500,120,https://www.simms.co.uk/PDFS/Products/SSD/crucial_bx500_datasheet.pdf
+sata_ssd,Crucial,BX500,1000,540,500,360,https://www.simms.co.uk/PDFS/Products/SSD/crucial_bx500_datasheet.pdf
+sata_ssd,Crucial,BX500,2000,540,500,720,https://www.simms.co.uk/PDFS/Products/SSD/crucial_bx500_datasheet.pdf
+sata_ssd,Crucial,BX500,4000,540,500,1000,https://www.simms.co.uk/PDFS/Products/SSD/crucial_bx500_datasheet.pdf
+sata_ssd,Kingston,A400,120,500,320,40,https://www.kingston.com/datasheets/SA400S37_us.pdf
+sata_ssd,Kingston,A400,240,500,350,80,https://www.kingston.com/datasheets/SA400S37_us.pdf
+sata_ssd,Kingston,A400,480,500,450,160,https://www.kingston.com/datasheets/SA400S37_us.pdf
+sata_ssd,Kingston,A400,960,500,450,300,https://www.kingston.com/datasheets/SA400S37_us.pdf
+sata_ssd,Kingston,KC600,256,550,500,150,https://www.kingston.com/datasheets/KC600_en.pdf
+sata_ssd,Kingston,KC600,512,550,520,300,https://www.kingston.com/datasheets/KC600_en.pdf
+sata_ssd,Kingston,KC600,1024,550,520,600,https://www.kingston.com/datasheets/KC600_en.pdf
+sata_ssd,Kingston,KC600,2048,550,520,1200,https://www.kingston.com/datasheets/KC600_en.pdf
+sata_ssd,Kingston,UV500,120,520,320,60,https://www.kingston.com/datasheets/suv500_es.pdf
+sata_ssd,Kingston,UV500,240,520,500,100,https://www.kingston.com/datasheets/suv500_es.pdf
+sata_ssd,Kingston,UV500,480,520,500,200,https://www.kingston.com/datasheets/suv500_es.pdf
+sata_ssd,Kingston,UV500,960,520,500,480,https://www.kingston.com/datasheets/suv500_es.pdf
+sata_ssd,Kingston,UV500,1920,520,500,800,https://www.kingston.com/datasheets/suv500_es.pdf
+sata_ssd,WD,Blue 3D NAND SATA,250,550,525,100,https://cdn.shopify.com/s/files/1/0079/1317/7151/files/data-sheet-wd-blue-3dnand-sata-ssd-idk.pdf
+sata_ssd,WD,Blue 3D NAND SATA,500,560,530,200,https://cdn.shopify.com/s/files/1/0079/1317/7151/files/data-sheet-wd-blue-3dnand-sata-ssd-idk.pdf
+sata_ssd,WD,Blue 3D NAND SATA,1000,560,530,400,https://cdn.shopify.com/s/files/1/0079/1317/7151/files/data-sheet-wd-blue-3dnand-sata-ssd-idk.pdf
+sata_ssd,WD,Blue 3D NAND SATA,2000,560,530,500,https://cdn.shopify.com/s/files/1/0079/1317/7151/files/data-sheet-wd-blue-3dnand-sata-ssd-idk.pdf
+sata_ssd,WD,Blue 3D NAND SATA,4000,560,530,600,https://cdn.shopify.com/s/files/1/0079/1317/7151/files/data-sheet-wd-blue-3dnand-sata-ssd-idk.pdf
+sata_ssd,SanDisk,Ultra 3D,250,550,525,100,https://www.storagereview.com/review/sandisk-ultra-3d-ssd-review
+sata_ssd,SanDisk,Ultra 3D,500,560,530,200,https://www.storagereview.com/review/sandisk-ultra-3d-ssd-review
+sata_ssd,SanDisk,Ultra 3D,1000,560,530,400,https://www.storagereview.com/review/sandisk-ultra-3d-ssd-review
+sata_ssd,SanDisk,Ultra 3D,2000,560,530,500,https://www.storagereview.com/review/sandisk-ultra-3d-ssd-review
+sata_ssd,ADATA,SU650,120,520,320,70,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU650,240,520,450,140,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU650,256,520,450,140,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU650,480,520,450,280,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU650,512,520,450,280,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU650,960,520,450,560,https://archisite.co.jp/wp-content/uploads/2021/07/datasheet_ultimate_su650_en_20210507.pdf
+sata_ssd,ADATA,SU800,128,560,420,100,https://katalog.atcomp.cz/katalog/204A0000025/Datasheet_SU800_EN_20180629.pdf
+sata_ssd,ADATA,SU800,256,560,520,200,https://katalog.atcomp.cz/katalog/204A0000025/Datasheet_SU800_EN_20180629.pdf
+sata_ssd,ADATA,SU800,512,560,520,400,https://katalog.atcomp.cz/katalog/204A0000025/Datasheet_SU800_EN_20180629.pdf
+sata_ssd,ADATA,SU800,1000,560,520,800,https://katalog.atcomp.cz/katalog/204A0000025/Datasheet_SU800_EN_20180629.pdf
+sata_ssd,ADATA,SU800,2000,560,520,1600,https://katalog.atcomp.cz/katalog/204A0000025/Datasheet_SU800_EN_20180629.pdf
+sata_ssd,Seagate,BarraCuda 120,250,560,540,150,https://cdn.blueally.com/diskdataworks/datasheets/barracuda-120-sata-ds.pdf
+sata_ssd,Seagate,BarraCuda 120,500,560,540,300,https://cdn.blueally.com/diskdataworks/datasheets/barracuda-120-sata-ds.pdf
+sata_ssd,Seagate,BarraCuda 120,1000,560,540,600,https://cdn.blueally.com/diskdataworks/datasheets/barracuda-120-sata-ds.pdf
+sata_ssd,Seagate,BarraCuda 120,2000,560,540,1170,https://cdn.blueally.com/diskdataworks/datasheets/barracuda-120-sata-ds.pdf
+nvme3,Samsung,960 EVO,250,3200,1500,100,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_960_EVO_Data_Sheet_Rev_1_2.pdf
+nvme3,Samsung,960 EVO,500,3200,1800,200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_960_EVO_Data_Sheet_Rev_1_2.pdf
+nvme3,Samsung,960 EVO,1000,3200,1900,400,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_960_EVO_Data_Sheet_Rev_1_2.pdf
+nvme3,Samsung,970 EVO,250,3400,1500,150,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-970-EVO-Data-Sheet_Rev.1.0.pdf
+nvme3,Samsung,970 EVO,500,3400,2300,300,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-970-EVO-Data-Sheet_Rev.1.0.pdf
+nvme3,Samsung,970 EVO,1000,3400,2500,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-970-EVO-Data-Sheet_Rev.1.0.pdf
+nvme3,Samsung,970 EVO,2000,3500,2500,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-970-EVO-Data-Sheet_Rev.1.0.pdf
+nvme3,Samsung,970 EVO Plus,250,3500,2300,150,https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/SSD-970EVOPLUSDSHT-JUN19T-Final-6-27-19.pdf
+nvme3,Samsung,970 EVO Plus,500,3500,3200,300,https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/SSD-970EVOPLUSDSHT-JUN19T-Final-6-27-19.pdf
+nvme3,Samsung,970 EVO Plus,1000,3500,3300,600,https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/SSD-970EVOPLUSDSHT-JUN19T-Final-6-27-19.pdf
+nvme3,Samsung,970 EVO Plus,2000,3500,3300,1200,https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/SSD-970EVOPLUSDSHT-JUN19T-Final-6-27-19.pdf
+nvme3,Samsung,970 PRO,512,3500,2300,600,https://www.cclonline.com/content/images/pdf/Samsung-970-PRO-Datasheet.pdf
+nvme3,Samsung,970 PRO,1024,3500,2700,1200,https://www.cclonline.com/content/images/pdf/Samsung-970-PRO-Datasheet.pdf
+nvme3,Samsung,980,250,2900,1300,150,https://cdn.shopify.com/s/files/1/1764/3691/files/Samsung_NVMe_SSD_980_Data_Sheet_Rev.1.1_e8076b1b-8fe2-410f-bebd-1a3a18e968e9.pdf
+nvme3,Samsung,980,500,3100,2600,300,https://cdn.shopify.com/s/files/1/1764/3691/files/Samsung_NVMe_SSD_980_Data_Sheet_Rev.1.1_e8076b1b-8fe2-410f-bebd-1a3a18e968e9.pdf
+nvme3,Samsung,980,1000,3500,3000,600,https://cdn.shopify.com/s/files/1/1764/3691/files/Samsung_NVMe_SSD_980_Data_Sheet_Rev.1.1_e8076b1b-8fe2-410f-bebd-1a3a18e968e9.pdf
+nvme3,WD,Black SN750,250,3100,1600,200,https://www.storagereview.com/wd_black_sn750_nvme_ssd_review
+nvme3,WD,Black SN750,500,3470,2600,300,https://www.storagereview.com/wd_black_sn750_nvme_ssd_review
+nvme3,WD,Black SN750,1000,3470,3000,600,https://www.storagereview.com/wd_black_sn750_nvme_ssd_review
+nvme3,WD,Black SN750,2000,3400,2900,1200,https://www.storagereview.com/wd_black_sn750_nvme_ssd_review
+nvme3,WD,Blue SN550,250,2400,950,150,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/product-brief-wd-blue-sn550-nvme-ssd.pdf
+nvme3,WD,Blue SN550,500,2400,1750,300,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/product-brief-wd-blue-sn550-nvme-ssd.pdf
+nvme3,WD,Blue SN550,1000,2400,1950,600,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/product-brief-wd-blue-sn550-nvme-ssd.pdf
+nvme3,WD,Blue SN550,2000,2600,1800,900,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/product-brief-wd-blue-sn550-nvme-ssd.pdf
+nvme3,WD,Blue SN570,250,3300,1200,150,https://docs.rs-online.com/4aba/A700000009426168.pdf
+nvme3,WD,Blue SN570,500,3500,2300,300,https://docs.rs-online.com/4aba/A700000009426168.pdf
+nvme3,WD,Blue SN570,1000,3500,3000,600,https://docs.rs-online.com/4aba/A700000009426168.pdf
+nvme3,WD,Blue SN570,2000,3500,3500,900,https://docs.rs-online.com/4aba/A700000009426168.pdf
+nvme3,WD,Green SN350,250,2400,1500,40,https://inquirecontent2.ingrammicro.com/Additional-pdf1/1082181457.pdf
+nvme3,WD,Green SN350,500,2400,1500,60,https://inquirecontent2.ingrammicro.com/Additional-pdf1/1082181457.pdf
+nvme3,WD,Green SN350,2000,3200,3000,100,https://inquirecontent2.ingrammicro.com/Additional-pdf1/1082181457.pdf
+nvme3,Crucial,P1,500,1900,950,100,https://promotions.newegg.com//crucial/18-3254/images/crucial-p1-nvme-m2-ssd-productflyer.pdf
+nvme3,Crucial,P1,1000,2000,1700,200,https://promotions.newegg.com//crucial/18-3254/images/crucial-p1-nvme-m2-ssd-productflyer.pdf
+nvme3,Crucial,P5,250,3400,1400,150,https://www.content.shi.com/SHIcom/ContentAttachmentImages/SharedResources/PDFs/Micron/micron-050521-crucial-P5-ssd-b2b-flyer.pdf
+nvme3,Crucial,P5,500,3400,3000,300,https://www.content.shi.com/SHIcom/ContentAttachmentImages/SharedResources/PDFs/Micron/micron-050521-crucial-P5-ssd-b2b-flyer.pdf
+nvme3,Crucial,P5,1000,3400,3000,600,https://www.content.shi.com/SHIcom/ContentAttachmentImages/SharedResources/PDFs/Micron/micron-050521-crucial-P5-ssd-b2b-flyer.pdf
+nvme3,Crucial,P5,2000,3400,3000,1200,https://www.content.shi.com/SHIcom/ContentAttachmentImages/SharedResources/PDFs/Micron/micron-050521-crucial-P5-ssd-b2b-flyer.pdf
+nvme3,Kingston,A2000,250,2000,1100,150,https://www.kingston.com/datasheets/SA2000_us.pdf
+nvme3,Kingston,A2000,500,2200,2000,350,https://www.kingston.com/datasheets/SA2000_us.pdf
+nvme3,Kingston,A2000,1000,2200,2000,600,https://www.kingston.com/datasheets/SA2000_us.pdf
+nvme3,Kingston,NV1,250,2100,1100,60,https://kingston.com/datasheets/SNVS_us.pdf
+nvme3,Kingston,NV1,500,2100,1700,120,https://kingston.com/datasheets/SNVS_us.pdf
+nvme3,Kingston,NV1,1000,2100,1700,240,https://kingston.com/datasheets/SNVS_us.pdf
+nvme3,Kingston,NV1,2000,2100,1700,480,https://kingston.com/datasheets/SNVS_us.pdf
+nvme3,Kingston,KC2000,250,3000,1100,150,https://www.kingston.com/datasheets/SKC2000_us.pdf
+nvme3,Kingston,KC2000,500,3000,2000,300,https://www.kingston.com/datasheets/SKC2000_us.pdf
+nvme3,Kingston,KC2000,1000,3200,2200,600,https://www.kingston.com/datasheets/SKC2000_us.pdf
+nvme3,Kingston,KC2000,2000,3200,2200,1200,https://www.kingston.com/datasheets/SKC2000_us.pdf
+nvme3,Kingston,KC2500,250,3500,1200,150,https://kingston.com/datasheets/KC2500_us.pdf
+nvme3,Kingston,KC2500,500,3500,2500,300,https://kingston.com/datasheets/KC2500_us.pdf
+nvme3,Kingston,KC2500,1000,3500,2900,600,https://kingston.com/datasheets/KC2500_us.pdf
+nvme3,Kingston,KC2500,2000,3500,2900,1200,https://kingston.com/datasheets/KC2500_us.pdf

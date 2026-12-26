@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.gz binary
+*.syso binary
+web/dist/** -diff linguist-generated

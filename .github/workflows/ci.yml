@@ -1,0 +1,86 @@
+# Проверки на настоящих Linux, Windows и macOS с процессорами x86-64 и ARM.
+name: Проверки
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest, macos-26-intel]
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Своя папка с данными: рядом с итогами её можно посмотреть целиком.
+      KUZNYA_DATA: ${{ github.workspace }}/ci-data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Разбор кода
+        run: go vet ./...
+      - name: Тесты
+        run: go test ./...
+      - name: Сборка
+        run: go build -o ci-bin/ ./cmd/kuznya
+      - name: Детали этого компьютера
+        run: |
+          ci-bin/kuznya scan
+          ci-bin/kuznya scan --json > ci-scan.json
+      - name: Короткие испытания процессора, памяти и накопителя
+        run: ci-bin/kuznya trial all --seconds 5
+      # В образе Ubuntu для ARM нет ни Chrome, ни Chromium.
+      - name: Окно в настоящем браузере
+        if: matrix.os != 'ubuntu-24.04-arm'
+        run: node --test --test-reporter=spec e2e/window.test.mjs
+      - name: Сохранить снимки и найденные данные
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-${{ matrix.os }}
+          path: |
+            e2e/shots
+            ci-scan.json
+
+  # На macOS есть codesign: приложение получится подписанным целиком.
+  release:
+    name: Архивы
+    needs: check
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Интерфейс собран из этих исходников
+        run: |
+          npm ci --prefix web
+          npm run build --prefix web
+          git diff --exit-code web/dist
+      - run: go run ./cmd/release
+      - name: Подпись приложения цела
+        run: |
+          unzip -q dist/*-macos.zip -d ci-app
+          codesign --verify --strict --verbose=2 ci-app/Kuznya.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kuznya
+          path: dist

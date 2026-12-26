@@ -1,0 +1,217 @@
+#include "textflag.h"
+
+// Цепочка зависимых сложений: каждое ждёт предыдущее, поэтому процессор
+// выполняет ровно одно за такт. Складываются регистры, а не константа:
+// сложение с константой новые ядра Intel выполняют ещё при переименовании.
+
+// func chainAsm(n uint64) uint64
+TEXT ·chainAsm(SB), NOSPLIT, $0-16
+	MOVQ n+0(FP), CX
+	XORQ AX, AX
+	MOVQ $1, BX
+	PCALIGN $64
+loop:
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	ADDQ BX, AX
+	DECQ CX
+	JNZ  loop
+	MOVQ AX, ret+8(FP)
+	RET
+
+// Семь пар векторов вращаются по схеме x += a·y; y -= a·x. Величина
+// остаётся ограниченной, а ошибка в любом разряде уже не исчезнет.
+
+// func fmaAsm(s *[56]float64, a float64, n uint64)
+TEXT ·fmaAsm(SB), NOSPLIT, $0-24
+	MOVQ         s+0(FP), DI
+	VBROADCASTSD a+8(FP), Y15
+	MOVQ         n+16(FP), CX
+	VMOVUPD      0(DI), Y0
+	VMOVUPD      32(DI), Y1
+	VMOVUPD      64(DI), Y2
+	VMOVUPD      96(DI), Y3
+	VMOVUPD      128(DI), Y4
+	VMOVUPD      160(DI), Y5
+	VMOVUPD      192(DI), Y6
+	VMOVUPD      224(DI), Y7
+	VMOVUPD      256(DI), Y8
+	VMOVUPD      288(DI), Y9
+	VMOVUPD      320(DI), Y10
+	VMOVUPD      352(DI), Y11
+	VMOVUPD      384(DI), Y12
+	VMOVUPD      416(DI), Y13
+	PCALIGN      $32
+loop:
+	VFMADD231PD  Y1, Y15, Y0
+	VFMADD231PD  Y3, Y15, Y2
+	VFMADD231PD  Y5, Y15, Y4
+	VFMADD231PD  Y7, Y15, Y6
+	VFMADD231PD  Y9, Y15, Y8
+	VFMADD231PD  Y11, Y15, Y10
+	VFMADD231PD  Y13, Y15, Y12
+	VFNMADD231PD Y0, Y15, Y1
+	VFNMADD231PD Y2, Y15, Y3
+	VFNMADD231PD Y4, Y15, Y5
+	VFNMADD231PD Y6, Y15, Y7
+	VFNMADD231PD Y8, Y15, Y9
+	VFNMADD231PD Y10, Y15, Y11
+	VFNMADD231PD Y12, Y15, Y13
+	DECQ         CX
+	JNZ          loop
+	VMOVUPD      Y0, 0(DI)
+	VMOVUPD      Y1, 32(DI)
+	VMOVUPD      Y2, 64(DI)
+	VMOVUPD      Y3, 96(DI)
+	VMOVUPD      Y4, 128(DI)
+	VMOVUPD      Y5, 160(DI)
+	VMOVUPD      Y6, 192(DI)
+	VMOVUPD      Y7, 224(DI)
+	VMOVUPD      Y8, 256(DI)
+	VMOVUPD      Y9, 288(DI)
+	VMOVUPD      Y10, 320(DI)
+	VMOVUPD      Y11, 352(DI)
+	VMOVUPD      Y12, 384(DI)
+	VMOVUPD      Y13, 416(DI)
+	VZEROUPPER
+	RET
+
+// func readAsm(p unsafe.Pointer, n uintptr) uint64
+// Складывает n байт блоками по 256; n кратно 256.
+TEXT ·readAsm(SB), NOSPLIT, $0-24
+	MOVQ  p+0(FP), SI
+	MOVQ  n+8(FP), CX
+	PXOR  X0, X0
+	PXOR  X1, X1
+	PXOR  X2, X2
+	PXOR  X3, X3
+	PCALIGN $32
+loop:
+	MOVOU 0(SI), X4
+	PADDQ X4, X0
+	MOVOU 16(SI), X5
+	PADDQ X5, X1
+	MOVOU 32(SI), X6
+	PADDQ X6, X2
+	MOVOU 48(SI), X7
+	PADDQ X7, X3
+	MOVOU 64(SI), X8
+	PADDQ X8, X0
+	MOVOU 80(SI), X9
+	PADDQ X9, X1
+	MOVOU 96(SI), X10
+	PADDQ X10, X2
+	MOVOU 112(SI), X11
+	PADDQ X11, X3
+	MOVOU 128(SI), X4
+	PADDQ X4, X0
+	MOVOU 144(SI), X5
+	PADDQ X5, X1
+	MOVOU 160(SI), X6
+	PADDQ X6, X2
+	MOVOU 176(SI), X7
+	PADDQ X7, X3
+	MOVOU 192(SI), X8
+	PADDQ X8, X0
+	MOVOU 208(SI), X9
+	PADDQ X9, X1
+	MOVOU 224(SI), X10
+	PADDQ X10, X2
+	MOVOU 240(SI), X11
+	PADDQ X11, X3
+	ADDQ  $256, SI
+	SUBQ  $256, CX
+	JNZ   loop
+	PADDQ X1, X0
+	PADDQ X3, X2
+	PADDQ X2, X0
+	MOVQ  X0, AX
+	PSHUFD $0x4E, X0, X1
+	MOVQ  X1, BX
+	ADDQ  BX, AX
+	MOVQ  AX, ret+16(FP)
+	RET
+
+// func fillAsm(p unsafe.Pointer, n uintptr, v uint64)
+// Записывает v мимо кэша; p кратно 16, n кратно 128.
+TEXT ·fillAsm(SB), NOSPLIT, $0-24
+	MOVQ p+0(FP), DI
+	MOVQ n+8(FP), CX
+	MOVQ v+16(FP), X0
+	PUNPCKLQDQ X0, X0
+	PCALIGN $32
+loop:
+	MOVNTDQ X0, 0(DI)
+	MOVNTDQ X0, 16(DI)
+	MOVNTDQ X0, 32(DI)
+	MOVNTDQ X0, 48(DI)
+	MOVNTDQ X0, 64(DI)
+	MOVNTDQ X0, 80(DI)
+	MOVNTDQ X0, 96(DI)
+	MOVNTDQ X0, 112(DI)
+	ADDQ $128, DI
+	SUBQ $128, CX
+	JNZ  loop
+	SFENCE
+	RET

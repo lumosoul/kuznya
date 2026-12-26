@@ -1,0 +1,104 @@
+class,brand,family,model_number,capacity_gb,rpm,sustained_mb,workload_tb_year,load_cycles,source_url
+hdd35,Seagate,BarraCuda,ST1000DM010,1000,7200,210,55,300000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,BarraCuda,ST2000DM008,2000,7200,220,55,600000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,BarraCuda,ST3000DM007,3000,5400,185,55,600000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,BarraCuda,ST4000DM004,4000,5400,190,55,600000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,BarraCuda,ST6000DM003,6000,5400,185,55,600000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,BarraCuda,ST8000DM004,8000,5400,190,55,600000,https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-12-1908US-en_CA.pdf
+hdd35,Seagate,IronWolf,ST2000VN003,2000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf,ST4000VN006,4000,5400,202,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf,ST6000VN006,6000,5400,202,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf,ST8000VN004,8000,7200,210,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf,ST12000VN0008,12000,7200,210,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf,ST16000VN001,16000,7200,240,180,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST4000NE001,4000,7200,220,300,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST8000NT001,8000,7200,255,550,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST12000NE0008,12000,7200,240,300,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST16000NE000,16000,7200,255,300,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST20000NE000,20000,7200,285,300,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,IronWolf Pro,ST20000NT001,20000,7200,285,550,,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-pro-20tb-DS1914-21-2206US-en_US.pdf
+hdd35,Seagate,Exos X16,ST10000NM001G,10000,7200,245,550,600000,https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/exos-x-16/en-us/docs/100845789f.pdf
+hdd35,Seagate,Exos X16,ST12000NM001G,12000,7200,245,550,600000,https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/exos-x-16/en-us/docs/100845789f.pdf
+hdd35,Seagate,Exos X16,ST14000NM001G,14000,7200,261,550,600000,https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/exos-x-16/en-us/docs/100845789f.pdf
+hdd35,Seagate,Exos X16,ST16000NM001G,16000,7200,261,550,600000,https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/exos-x-16/en-us/docs/100845789f.pdf
+hdd35,Seagate,Exos X18,ST12000NM000J,12000,7200,270,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x18-channel/_shared/en-us/docs/100865854d.pdf
+hdd35,Seagate,Exos X18,ST14000NM000J,14000,7200,270,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x18-channel/_shared/en-us/docs/100865854d.pdf
+hdd35,Seagate,Exos X18,ST16000NM000J,16000,7200,270,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x18-channel/_shared/en-us/docs/100865854d.pdf
+hdd35,Seagate,Exos X18,ST18000NM000J,18000,7200,270,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x18-channel/_shared/en-us/docs/100865854d.pdf
+hdd35,Seagate,Exos X20,ST18000NM003D,18000,7200,285,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x20-channel/en-us/docs/200562700b.pdf
+hdd35,Seagate,Exos X20,ST20000NM007D,20000,7200,285,550,600000,https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/product-content/enterprise-hdd-fam/exos-x20-channel/en-us/docs/200562700b.pdf
+hdd35,Seagate,Exos X24,ST20000NM002H,20000,7200,285,550,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos-x24/_shared/files/Seagate_EXOS24_CMR_ISE_SED(10-12-16-20-24TB).pdf
+hdd35,Seagate,Exos X24,ST24000NM002H,24000,7200,285,550,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos-x24/_shared/files/Seagate_EXOS24_CMR_ISE_SED(10-12-16-20-24TB).pdf
+hdd35,Seagate,SkyHawk,ST1000VX013,1000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,Seagate,SkyHawk,ST2000VX017,2000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,Seagate,SkyHawk,ST3000VX015,3000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,Seagate,SkyHawk,ST4000VX016,4000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,Seagate,SkyHawk,ST6000VX009,6000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,Seagate,SkyHawk,ST8000VX010,8000,5400,180,180,600000,https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drives/consumer-electronics/skyhawk/_shared/files/201370100h.pdf
+hdd35,WD,Blue,WD10EZEX,1000,7200,150,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Blue,WD20EARZ,2000,5400,180,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Blue,WD20EZBX,2000,7200,215,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Blue,WD40EZAX,4000,5400,180,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Blue,WD60EZAX,6000,5400,180,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Blue,WD80EAAZ,8000,5640,215,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf
+hdd35,WD,Black,WD1003FZEX,1000,7200,150,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Black,WD2003FZEX,2000,7200,164,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Black,WD4005FZBX,4000,7200,202,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Black,WD6003FZBX,6000,7200,227,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Black,WD8001FZBX,8000,7200,263,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Black,WD101FZBX,10000,7200,263,,300000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-hdd/data-sheet-western-digital-wd-black-pc-hdd.pdf
+hdd35,WD,Red Plus,WD20EFPX,2000,5400,180,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Plus,WD40EFPX,4000,5400,180,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Plus,WD60EFPX,6000,5400,180,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Plus,WD80EFPX,8000,5640,215,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Plus,WD101EFBX,10000,7200,215,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Plus,WD120EFBX,12000,7200,196,180,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/product-brief-western-digital-wd-red-plus-hdd.pdf
+hdd35,WD,Red Pro,WD4003FFBX,4000,7200,217,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Red Pro,WD8003FFBX,8000,7200,235,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Red Pro,WD102KFBX,10000,7200,265,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Red Pro,WD161KFGX,16000,7200,259,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Red Pro,WD181KFGX,18000,7200,272,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Red Pro,WD221KFGX,22000,7200,265,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-pro-hdd/data-sheet-wd-red-pro-hdd.pdf
+hdd35,WD,Purple,WD10PURZ,1000,5400,110,180,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Purple,WD20PURZ,2000,5400,145,180,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Purple,WD30PURZ,3000,5400,145,180,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Purple,WD40PURZ,4000,5400,150,180,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Purple,WD60PURZ,6000,5400,175,180,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Purple,WD82PURZ,8000,7200,245,360,300000,https://cdn.shopify.com/s/files/1/0269/1088/3897/files/WD30PURZ.PDF
+hdd35,WD,Gold,WD4004FRYZ,4000,7200,267,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Gold,WD8005FRYZ,8000,7200,267,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Gold,WD103KRYZ,10000,7200,267,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Gold,WD161KRYZ,16000,7200,262,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Gold,WD181KRYZ,18000,7200,269,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Gold,WD221KRYZ,22000,7200,291,550,,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/data-sheet-wd-gold-hdd.pdf
+hdd35,WD,Ultrastar DC HC550,WUH721814ALE6L4,14000,7200,262,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf
+hdd35,WD,Ultrastar DC HC550,WUH721816ALE6L4,16000,7200,262,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf
+hdd35,WD,Ultrastar DC HC550,WUH721818ALE6L4,18000,7200,269,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf
+hdd35,WD,Ultrastar DC HC580,WUH722422ALE6L4,22000,7200,291,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc580.pdf
+hdd35,WD,Ultrastar DC HC580,WUH722424ALE6L4,24000,7200,298,550,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc580.pdf
+hdd35,Toshiba,N300,HDWG440,4000,7200,232,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,N300,HDWG460,6000,7200,250,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,N300,HDWG480,8000,7200,260,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,N300,HDWG51C,12000,7200,281,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,N300,HDWG51G,16000,7200,281,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,N300,HDWG51J,18000,7200,281,180,300000,https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/internal-specialty/HDD-NSENE.pdf
+hdd35,Toshiba,MG09,MG09ACA12TE,12000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG09,MG09ACA14TE,14000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG09,MG09ACA16TE,16000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG09,MG09ACA18TE,18000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10ADA400E,4000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10ADA600E,6000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10ADA800E,8000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10ADA10TE,10000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10ACA20TE,20000,7200,281,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd35,Toshiba,MG10,MG10AFA22TE,22000,7200,284,550,,https://www.toshiba-storage.com/wp/wp-content/uploads/2018/04/TOSHIBA-Datasheet-MG-Series_EN_2026-04.pdf
+hdd25,Seagate,BarraCuda 2.5,ST500LM030,500,5400,140,,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf
+hdd25,Seagate,BarraCuda 2.5,ST1000LM048,1000,5400,140,,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf
+hdd25,Seagate,BarraCuda 2.5,ST2000LM015,2000,5400,140,,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf
+hdd25,Seagate,BarraCuda 2.5,ST4000LM024,4000,5400,140,,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf
+hdd25,Seagate,BarraCuda 2.5,ST5000LM000,5000,5400,140,,600000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf
+hdd25,Seagate,Mobile HDD,ST1000LM035,1000,5400,140,55,600000,https://www.seagate.com/www-content/product-content/seagate-laptop-fam/mobile-hdd/en-us/docs/100775165c.pdf
+hdd25,Seagate,Mobile HDD,ST2000LM007,2000,5400,140,55,600000,https://www.seagate.com/www-content/product-content/seagate-laptop-fam/mobile-hdd/en-us/docs/100775165c.pdf
+hdd25,WD,Blue 2.5,WD5000LPZX,500,5400,150,,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/product-brief-western-digital-wd-blue-mobile-sata-hdd.pdf
+hdd25,WD,Blue 2.5,WD10SPZX,1000,5400,150,,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/product-brief-western-digital-wd-blue-mobile-sata-hdd.pdf
+hdd25,WD,Blue 2.5,WD20SPZX,2000,5400,149,,600000,https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/product-brief-western-digital-wd-blue-mobile-sata-hdd.pdf

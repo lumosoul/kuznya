@@ -1,0 +1,106 @@
+class,brand,family,capacity_gb,seq_read_mb,seq_write_mb,tbw_tb,source_url
+nvme5,Samsung,9100 PRO,1000,14700,13300,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf
+nvme5,Samsung,9100 PRO,2000,14700,13400,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf
+nvme5,Samsung,9100 PRO,4000,14800,13400,2400,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf
+nvme5,Samsung,9100 PRO,8000,14800,13400,4800,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf
+nvme5,Crucial,T700,1000,11700,9500,600,https://www.club386.com/crucial-t700-2tb-pcie-5-0-ssd-review-ridiculous-speed/
+nvme5,Crucial,T700,2000,12400,11800,1200,https://www.club386.com/crucial-t700-2tb-pcie-5-0-ssd-review-ridiculous-speed/
+nvme5,Crucial,T700,4000,12400,11800,2400,https://www.club386.com/crucial-t700-2tb-pcie-5-0-ssd-review-ridiculous-speed/
+nvme5,Crucial,T705,1000,13600,10200,600,https://www.storagereview.com/review/crucial-t705-review
+nvme5,Crucial,T705,2000,14500,12700,1200,https://www.storagereview.com/review/crucial-t705-review
+nvme5,Crucial,T705,4000,14100,12600,2400,https://www.storagereview.com/review/crucial-t705-review
+nvme5,Crucial,T710,1000,14900,13700,600,https://www.storagereview.com/review/crucial-t710-gen5-ssd-review-competitive-in-a-crowded-field
+nvme5,Crucial,T710,2000,14500,13800,1200,https://www.storagereview.com/review/crucial-t710-gen5-ssd-review-competitive-in-a-crowded-field
+nvme5,Crucial,T710,4000,14500,13800,2400,https://www.storagereview.com/review/crucial-t710-gen5-ssd-review-competitive-in-a-crowded-field
+nvme5,Crucial,P510,1000,11000,9500,600,https://www.simms.co.uk/Images/campaign/crucial-evaluation-samples/crucial-p510-ssd-datasheet.pdf
+nvme5,Crucial,P510,2000,10000,8700,1200,https://www.simms.co.uk/Images/campaign/crucial-evaluation-samples/crucial-p510-ssd-datasheet.pdf
+nvme5,WD,Black SN8100,1000,14900,11000,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/c2e8ff3a04274945b7555621966fca6d/wd-black-sn8100-1tb-nvme-m-2-ssd-datablad-1
+nvme5,WD,Black SN8100,2000,14900,14000,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/c2e8ff3a04274945b7555621966fca6d/wd-black-sn8100-1tb-nvme-m-2-ssd-datablad-1
+nvme5,WD,Black SN8100,4000,14900,14000,2400,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/c2e8ff3a04274945b7555621966fca6d/wd-black-sn8100-1tb-nvme-m-2-ssd-datablad-1
+nvme5,Corsair,MP700 PRO,1000,11700,9600,700,https://www.storagereview.com/review/corsair-mp700-pro-gen5-ssd-review
+nvme5,Corsair,MP700 PRO,2000,12400,11800,1400,https://www.storagereview.com/review/corsair-mp700-pro-gen5-ssd-review
+nvme5,Kingston,FURY Renegade G5,1024,14200,11000,1000,https://www.kingston.com/datasheets/sfyr2s_en.pdf
+nvme5,Kingston,FURY Renegade G5,2048,14700,14000,2000,https://www.kingston.com/datasheets/sfyr2s_en.pdf
+nvme5,Kingston,FURY Renegade G5,4096,14800,14000,4000,https://www.kingston.com/datasheets/sfyr2s_en.pdf
+nvme5,Kingston,FURY Renegade G5,8192,14800,14000,8000,https://www.kingston.com/datasheets/sfyr2s_en.pdf
+nvme5,Seagate,FireCuda 540,1000,9500,8500,1000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-540-ssd-heatsink/firecuda-540-ssd-heatsink-DS2121-1-2305-en_US.pdf
+nvme5,Seagate,FireCuda 540,2000,10000,10000,2000,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-540-ssd-heatsink/firecuda-540-ssd-heatsink-DS2121-1-2305-en_US.pdf
+nvme5,MSI,SPATIUM M580,1000,13700,10300,700,https://storage-asset.msi.com/datasheet/storage/us/SPATIUM-M580-PCIe-5.0-NVMe-M.2-FROZR.pdf
+nvme5,MSI,SPATIUM M580,2000,14600,12700,1400,https://storage-asset.msi.com/datasheet/storage/us/SPATIUM-M580-PCIe-5.0-NVMe-M.2-FROZR.pdf
+nvme5,MSI,SPATIUM M580,4000,14100,12600,3000,https://storage-asset.msi.com/datasheet/storage/us/SPATIUM-M580-PCIe-5.0-NVMe-M.2-FROZR.pdf
+nvme5,Lexar,NM1090,2000,12000,11000,1400,https://americas.lexar.com/product/lexar-professional-nm1090-pcie-5-0-ssd/
+nvme5,TeamGroup,T-Force GE PRO,1000,11700,9500,600,https://www.storagereview.com/review/teamgroup-t-force-ge-pro-and-gc-pro-ssd-review
+nvme5,TeamGroup,T-Force GE PRO,2000,14000,11800,1200,https://www.storagereview.com/review/teamgroup-t-force-ge-pro-and-gc-pro-ssd-review
+nvme5,TeamGroup,T-Force GE PRO,4000,14000,11800,2400,https://www.storagereview.com/review/teamgroup-t-force-ge-pro-and-gc-pro-ssd-review
+nvme5,TeamGroup,T-Force GE PRO,8000,13500,11000,4800,https://www.storagereview.com/review/teamgroup-t-force-ge-pro-and-gc-pro-ssd-review
+nvme4,Samsung,980 PRO,250,6400,2700,150,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf
+nvme4,Samsung,980 PRO,500,6900,5000,300,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf
+nvme4,Samsung,980 PRO,1000,7000,5000,600,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf
+nvme4,Samsung,980 PRO,2000,7000,5100,1200,https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf
+nvme4,Samsung,990 PRO,1000,7450,6900,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/0d7b41af24034853826929fbee92a434/samsung-990-pro-4-tb-ssd-datenblatt-1
+nvme4,Samsung,990 PRO,2000,7450,6900,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/0d7b41af24034853826929fbee92a434/samsung-990-pro-4-tb-ssd-datenblatt-1
+nvme4,Samsung,990 PRO,4000,7450,6900,2400,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/0d7b41af24034853826929fbee92a434/samsung-990-pro-4-tb-ssd-datenblatt-1
+nvme4,Samsung,990 EVO,1000,5000,4200,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/19b9a88d381349f5b99e4f6830dec040/samsung-990-evo-2-tb-ssd-datenblatt-1
+nvme4,Samsung,990 EVO,2000,5000,4200,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/19b9a88d381349f5b99e4f6830dec040/samsung-990-evo-2-tb-ssd-datenblatt-1
+nvme4,Samsung,990 EVO Plus,1000,7150,6300,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/91b04cdd3bc54eafb33bdd9013d0b5ef/samsung-990-evo-plus-2-tb-ssd-datenblatt-1
+nvme4,Samsung,990 EVO Plus,2000,7250,6300,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/91b04cdd3bc54eafb33bdd9013d0b5ef/samsung-990-evo-plus-2-tb-ssd-datenblatt-1
+nvme4,Samsung,990 EVO Plus,4000,7250,6300,2400,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/91b04cdd3bc54eafb33bdd9013d0b5ef/samsung-990-evo-plus-2-tb-ssd-datenblatt-1
+nvme4,WD,Black SN850,500,7000,4100,300,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/data-sheet-wd-black-sn850-nvme-ssd.pdf
+nvme4,WD,Black SN850,1000,7000,5300,600,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/data-sheet-wd-black-sn850-nvme-ssd.pdf
+nvme4,WD,Black SN850,2000,7000,5100,1200,https://cdn.blueally.com/hdstorageworks/datasheets/internal-storage/data-sheet-wd-black-sn850-nvme-ssd.pdf
+nvme4,WD,Black SN850X,1000,7300,6300,600,https://katalog.atcomp.cz/katalog/204400886/Datasheet.pdf
+nvme4,WD,Black SN850X,2000,7300,6600,1200,https://katalog.atcomp.cz/katalog/204400886/Datasheet.pdf
+nvme4,WD,Black SN850X,4000,7300,6600,2400,https://katalog.atcomp.cz/katalog/204400886/Datasheet.pdf
+nvme4,WD,Black SN770,250,4000,2000,200,https://docs.rs-online.com/83b8/A700000013530863.pdf
+nvme4,WD,Black SN770,500,5000,4000,300,https://docs.rs-online.com/83b8/A700000013530863.pdf
+nvme4,WD,Black SN770,1000,5150,4900,600,https://docs.rs-online.com/83b8/A700000013530863.pdf
+nvme4,WD,Black SN770,2000,5150,4850,1200,https://docs.rs-online.com/83b8/A700000013530863.pdf
+nvme4,WD,Black SN7100,500,6800,5800,300,https://content.etilize.com/Additional-pdf1/1083483508.pdf
+nvme4,WD,Black SN7100,1000,7250,6900,600,https://content.etilize.com/Additional-pdf1/1083483508.pdf
+nvme4,WD,Black SN7100,2000,7250,6900,1200,https://content.etilize.com/Additional-pdf1/1083483508.pdf
+nvme4,WD,Blue SN580,250,4000,2000,150,https://katalog.atcomp.cz/katalog/20440105/Datasheet.pdf
+nvme4,WD,Blue SN580,500,4000,3600,300,https://katalog.atcomp.cz/katalog/20440105/Datasheet.pdf
+nvme4,WD,Blue SN580,1000,4150,4150,600,https://katalog.atcomp.cz/katalog/20440105/Datasheet.pdf
+nvme4,WD,Blue SN580,2000,4150,4150,900,https://katalog.atcomp.cz/katalog/20440105/Datasheet.pdf
+nvme4,WD,Blue SN5000,500,5000,4000,300,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/a03d4b5f86f341f09c2b996f070d0ce5/wd-blue-sn5000-2-tb-nvme-m-2-ssd-datenblatt-1
+nvme4,WD,Blue SN5000,1000,5150,4900,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/a03d4b5f86f341f09c2b996f070d0ce5/wd-blue-sn5000-2-tb-nvme-m-2-ssd-datenblatt-1
+nvme4,WD,Blue SN5000,2000,5150,4850,900,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/a03d4b5f86f341f09c2b996f070d0ce5/wd-blue-sn5000-2-tb-nvme-m-2-ssd-datenblatt-1
+nvme4,WD,Blue SN5000,4000,5500,5000,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/a03d4b5f86f341f09c2b996f070d0ce5/wd-blue-sn5000-2-tb-nvme-m-2-ssd-datenblatt-1
+nvme4,Crucial,P5 Plus,500,6600,3600,300,https://www.simms.co.uk/PDFS/Products/SSD/crucial-P5-plus-ssd-flyer.pdf
+nvme4,Crucial,P5 Plus,1000,6600,5000,600,https://www.simms.co.uk/PDFS/Products/SSD/crucial-P5-plus-ssd-flyer.pdf
+nvme4,Crucial,P5 Plus,2000,6600,5000,1200,https://www.simms.co.uk/PDFS/Products/SSD/crucial-P5-plus-ssd-flyer.pdf
+nvme4,Crucial,P310,500,6600,3500,110,https://www.storagereview.com/review/crucial-p310-2tb-review-budget-friendly-nvme-ssd-with-heatsink
+nvme4,Crucial,P310,1000,7100,6000,,https://www.simms.co.uk/Images/campaign/crucial-evaluation-samples/crucial-p310-2280-datasheet.pdf
+nvme4,Crucial,P310,2000,7100,6000,440,https://www.kitguru.net/components/ssd-drives/simon-crisp/crucial-p310-2280-2tb-ssd-review/all/1
+nvme4,Crucial,T500,500,7200,5700,300,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/59c8c75228d744e789dc471cb43fea8d/crucial-t500-ssd-2tb-datablad-1
+nvme4,Crucial,T500,1000,7300,6800,600,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/59c8c75228d744e789dc471cb43fea8d/crucial-t500-ssd-2tb-datablad-1
+nvme4,Crucial,T500,2000,7400,7000,1200,https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/59c8c75228d744e789dc471cb43fea8d/crucial-t500-ssd-2tb-datablad-1
+nvme4,Kingston,NV2,250,3000,1300,80,https://www.kingston.com/datasheets/snv2s_en.pdf
+nvme4,Kingston,NV2,500,3500,2100,160,https://www.kingston.com/datasheets/snv2s_en.pdf
+nvme4,Kingston,NV2,1000,3500,2100,320,https://www.kingston.com/datasheets/snv2s_en.pdf
+nvme4,Kingston,NV2,2000,3500,2800,640,https://www.kingston.com/datasheets/snv2s_en.pdf
+nvme4,Kingston,NV2,4000,3500,2800,1280,https://www.kingston.com/datasheets/snv2s_en.pdf
+nvme4,Kingston,NV3,500,5000,3000,160,https://www.kingston.com/datasheets/snv3s_en.pdf
+nvme4,Kingston,NV3,1000,6000,4000,320,https://www.kingston.com/datasheets/snv3s_en.pdf
+nvme4,Kingston,NV3,2000,6000,5000,640,https://www.kingston.com/datasheets/snv3s_en.pdf
+nvme4,Kingston,NV3,4000,6000,5000,1280,https://www.kingston.com/datasheets/snv3s_en.pdf
+nvme4,Kingston,KC3000,512,7000,3900,400,https://www.kingston.com/datasheets/KC3000_us.pdf
+nvme4,Kingston,KC3000,1024,7000,6000,800,https://www.kingston.com/datasheets/KC3000_us.pdf
+nvme4,Kingston,KC3000,2048,7000,7000,1600,https://www.kingston.com/datasheets/KC3000_us.pdf
+nvme4,Kingston,KC3000,4096,7000,7000,3200,https://www.kingston.com/datasheets/KC3000_us.pdf
+nvme4,Kingston,FURY Renegade,1000,7300,6000,1000,https://www.kingston.com/datasheets/sfyr_us.pdf
+nvme4,Kingston,FURY Renegade,2000,7300,7000,2000,https://www.kingston.com/datasheets/sfyr_us.pdf
+nvme4,Kingston,FURY Renegade,4000,7300,7000,4000,https://www.kingston.com/datasheets/sfyr_us.pdf
+nvme4,SK hynix,Platinum P41,500,7000,4700,500,https://www.storagereview.com/review/sk-hynix-platinum-p41-ssd-review
+nvme4,SK hynix,Platinum P41,1000,7000,6500,750,https://www.storagereview.com/review/sk-hynix-platinum-p41-ssd-review
+nvme4,SK hynix,Platinum P41,2000,7000,6500,1200,https://www.storagereview.com/review/sk-hynix-platinum-p41-ssd-review
+nvme4,Solidigm,P41 Plus,512,3500,1625,200,https://www.rutronik.com/fileadmin/rutronik/Micropages/Solidigm/Update_2023/P41-Plus-Product-Brief__1_.pdf
+nvme4,Solidigm,P41 Plus,1000,4125,2950,400,https://www.rutronik.com/fileadmin/rutronik/Micropages/Solidigm/Update_2023/P41-Plus-Product-Brief__1_.pdf
+nvme4,Solidigm,P41 Plus,2000,4125,3325,800,https://www.rutronik.com/fileadmin/rutronik/Micropages/Solidigm/Update_2023/P41-Plus-Product-Brief__1_.pdf
+nvme4,Solidigm,P44 Pro,512,7000,4700,500,https://www.solidigm.com/content/dam/solidigm/en/site/products/client/d6/product-brief/p44-pro-product-brief/documents/p44-pro-product-brief.pdf
+nvme4,Solidigm,P44 Pro,1000,7000,6500,750,https://www.solidigm.com/content/dam/solidigm/en/site/products/client/d6/product-brief/p44-pro-product-brief/documents/p44-pro-product-brief.pdf
+nvme4,Solidigm,P44 Pro,2000,7000,6500,1200,https://www.solidigm.com/content/dam/solidigm/en/site/products/client/d6/product-brief/p44-pro-product-brief/documents/p44-pro-product-brief.pdf
+nvme4,Seagate,FireCuda 530,500,7000,3000,640,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-4-2304-AMER-en_US.pdf
+nvme4,Seagate,FireCuda 530,1000,7300,6000,1275,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-4-2304-AMER-en_US.pdf
+nvme4,Seagate,FireCuda 530,2000,7300,6900,2550,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-4-2304-AMER-en_US.pdf
+nvme4,Seagate,FireCuda 530,4000,7250,6900,5100,https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-4-2304-AMER-en_US.pdf

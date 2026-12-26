@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>ru.kuznya.app</string>
+	<key>CFBundleName</key>
+	<string>Кузня</string>
+	<key>CFBundleDisplayName</key>
+	<string>Кузня</string>
+	<key>CFBundleExecutable</key>
+	<string>kuznya</string>
+	<key>CFBundleIconFile</key>
+	<string>kuznya</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ru</string>
+	<key>CFBundleShortVersionString</key>
+	<string>{{версия}}</string>
+	<key>CFBundleVersion</key>
+	<string>{{версия}}</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>{{macOS}}</string>
+	<!-- Окно рисует браузер, поэтому своего значка в Dock у программы нет. -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>
