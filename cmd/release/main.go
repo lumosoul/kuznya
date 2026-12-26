@@ -44,10 +44,12 @@ type file struct {
 
 func main() {
 	log.SetFlags(0)
-	version := flag.String("version", "1.0.0", "версия программы")
+	version := flag.String("version", "1.0.0", "версия программы, можно с буквой v впереди")
 	out := flag.String("out", "dist", "куда сложить файлы")
+	only := flag.String("only", "", "собрать не всё: macos или other")
 	full := flag.Bool("full", false, "прерваться, если какой-то установщик собрать нечем")
 	flag.Parse()
+	*version = strings.TrimPrefix(*version, "v")
 	check(os.MkdirAll(*out, 0o755))
 	tmp, err := os.MkdirTemp("", "kuznya-release-")
 	check(err)
@@ -56,8 +58,18 @@ func main() {
 		log.Fatalf("в packaging/windows/winres.json другая версия, не %s: поправьте её и пересоберите ресурсы", *version)
 	}
 	b := builder{version: *version, tmp: tmp, out: *out, full: *full}
-	licenses := file{name: "ЛИЦЕНЗИИ.txt", data: read("web/dist/licenses.txt")}
+	if *only != "macos" {
+		b.linuxAndWindows()
+	}
+	if *only != "other" {
+		b.macos()
+	}
+	b.sum()
+}
 
+var licenses = file{name: "ЛИЦЕНЗИИ.txt", data: read("web/dist/licenses.txt")}
+
+func (b *builder) linuxAndWindows() {
 	for _, arch := range []string{"amd64", "arm64"} {
 		linux := b.build("linux", arch, "")
 		b.save("linux-"+arch+".tar.gz", []file{
@@ -78,10 +90,13 @@ func main() {
 			{licenses.name, crlf(licenses.data), false},
 		})
 	}
-	b.setup(licenses)
+	b.setup()
+	b.write("install.sh", read("install.sh"))
+}
+
+func (b *builder) macos() {
 	universal := fat(b.build("darwin", "amd64", ""), b.build("darwin", "arm64", ""))
-	plist := strings.ReplaceAll(string(read("packaging/macos/Info.plist")), "{{версия}}", *version)
-	plist = strings.ReplaceAll(plist, "{{macOS}}", minMacOS(universal))
+	plist := strings.NewReplacer("{{версия}}", b.version, "{{macOS}}", minMacOS(universal)).Replace(string(read("packaging/macos/Info.plist")))
 	app := b.sign([]file{
 		{"Kuznya.app/Contents/Info.plist", []byte(plist), false},
 		{"Kuznya.app/Contents/MacOS/kuznya", universal, true},
@@ -89,14 +104,11 @@ func main() {
 	})
 	b.save("macos.zip", append(app, file{"ЧИТАЙ.txt", read("packaging/macos/ЧИТАЙ.txt"), false}, licenses))
 	b.pkg(minMacOS(universal))
-	b.write("install.sh", read("install.sh"))
-	check(os.WriteFile(filepath.Join(*out, "SHA256SUMS"), []byte(strings.Join(b.sums, "")), 0o644))
 }
 
 type builder struct {
 	version, tmp, out string
 	full              bool
-	sums              []string
 }
 
 // put кладёт файл во временную папку, откуда его возьмут сборщики установщиков.
@@ -141,7 +153,7 @@ func (b *builder) packages(arch string, program []byte) {
 }
 
 // setup собирает установщик Windows: один на оба вида процессоров.
-func (b *builder) setup(licenses file) {
+func (b *builder) setup() {
 	if !b.has("makensis", "установщик Windows") {
 		return
 	}
@@ -251,11 +263,25 @@ func (b *builder) save(suffix string, files []file) {
 	b.write(name, buf.Bytes())
 }
 
-// write складывает готовый файл к остальным и записывает его контрольную сумму.
+// write складывает готовый файл к остальным.
 func (b *builder) write(name string, data []byte) {
 	check(os.WriteFile(filepath.Join(b.out, name), data, 0o644))
-	b.sums = append(b.sums, fmt.Sprintf("%x  %s\n", sha256.Sum256(data), name))
 	log.Printf("%s: %.1f МБ", name, float64(len(data))/1e6)
+}
+
+// sum записывает контрольные суммы всего, что лежит в папке: части выпуска
+// собираются на разных машинах.
+func (b *builder) sum() {
+	const list = "SHA256SUMS"
+	files, err := os.ReadDir(b.out)
+	check(err)
+	var text strings.Builder
+	for _, f := range files {
+		if f.Name() != list && f.Type().IsRegular() {
+			fmt.Fprintf(&text, "%x  %s\n", sha256.Sum256(read(filepath.Join(b.out, f.Name()))), f.Name())
+		}
+	}
+	check(os.WriteFile(filepath.Join(b.out, list), []byte(text.String()), 0o644))
 }
 
 // fat склеивает программы для разных процессоров в одну: macOS сама выберет

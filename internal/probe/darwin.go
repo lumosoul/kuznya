@@ -232,8 +232,10 @@ func darwinGPUs(l []map[string]any, cpu string) []hw.GPU {
 		case strings.Contains(v, "nvidia"):
 			g.Vendor = "NVIDIA"
 		}
-		if s := str(d, "spdisplays_vram"); s != "" {
-			g.VRAM = parseSize(s)
+		// У видеоядра виртуальной машины записаны считаные мегабайты: это не
+		// видеопамять.
+		if v := parseSize(str(d, "spdisplays_vram")); v >= 64<<20 {
+			g.VRAM = v
 		}
 		if w, err := strconv.Atoi(strings.TrimPrefix(str(d, "spdisplays_pcie_width"), "x")); err == nil {
 			g.Link.Width = w

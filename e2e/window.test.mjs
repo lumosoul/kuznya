@@ -193,7 +193,7 @@ test('настоящий компьютер', { timeout: 150000 }, async t => {
   await p.eval(`location.hash = 'chronicle'`);
   await p.wait('document.getElementById("collector")');
   await p.eval('document.getElementById("collector").click()');
-  await p.wait('document.getElementById("toast").textContent.includes("временной копии")', 5000, 'отказ');
+  await p.wait('document.getElementById("toast").textContent.match(/временн(ой|ую) копи/)', 5000, 'отказ');
   assert.equal(await p.eval('document.getElementById("collector").checked'), false);
   // Окно закрыто — программа завершается сама.
   await p.close();
