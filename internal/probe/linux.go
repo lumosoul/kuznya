@@ -103,7 +103,7 @@ func (p *linuxProbe) Inventory(ctx context.Context) (hw.Inventory, error) {
 	inv.GPUs = p.gpus(ctx)
 	inv.RAM = p.ram(&inv)
 	limitBus(inv.CPU.Name, &inv.RAM)
-	inv.Disks = p.disks(ctx, &inv)
+	inv.Disks = distinct(p.disks(ctx, &inv))
 	inv.Batteries = p.batteries()
 	if inv.CPU.Name == "" {
 		return inv, fmt.Errorf("не удалось прочитать %s", p.path("/proc/cpuinfo"))

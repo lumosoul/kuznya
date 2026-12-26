@@ -82,7 +82,7 @@ func (p *windowsProbe) Inventory(ctx context.Context) (hw.Inventory, error) {
 	inv.RAM = winRAM(sm)
 	limitBus(inv.CPU.Name, &inv.RAM)
 	inv.GPUs = p.gpus(ctx)
-	inv.Disks = p.disks()
+	inv.Disks = distinct(p.disks())
 	if inv.CPU.Name == "" {
 		return inv, fmt.Errorf("Windows не сообщила имя процессора")
 	}

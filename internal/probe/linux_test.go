@@ -472,6 +472,18 @@ func TestLinuxKernelRoot(t *testing.T) {
 	}
 }
 
+// Два одинаковых накопителя без серийных номеров остаются разными.
+func TestTwinDisks(t *testing.T) {
+	files := map[string]string{"proc/cpuinfo": "processor\t: 0\nmodel name\t: AMD EPYC 9V74"}
+	for _, d := range []string{"sda", "sdb"} {
+		files["sys/block/"+d+"/size"], files["sys/block/"+d+"/device/model"], files["sys/block/"+d+"/removable"] = "314572800", "Virtual Disk", "0"
+	}
+	inv, err := newLinuxProbe(tree(t, files), commands(nil)).Inventory(t.Context())
+	if err != nil || len(inv.Disks) != 2 || inv.Disks[0].ID == inv.Disks[1].ID {
+		t.Fatalf("%+v, %v", inv.Disks, err)
+	}
+}
+
 // SSD, у которого остаток ресурса лежит в неизвестном службе сыром значении.
 func TestLinuxPartialSmart(t *testing.T) {
 	files := map[string]string{"proc/cpuinfo": "processor\t: 0\nmodel name\t: Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz", "sys/block/sda/size": "976773168", "sys/block/sda/device/model": "WDC WDS500G2B0A", "sys/block/sda/queue/rotational": "0", "sys/block/sda/removable": "0"}

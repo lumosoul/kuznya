@@ -157,7 +157,7 @@ func (p *darwinProbe) Inventory(ctx context.Context) (hw.Inventory, error) {
 	if t := posNum(sc["hw.memsize"]); t.Known() {
 		inv.RAM.Total = int64(t)
 	}
-	inv.Disks = p.disks(ctx, sp)
+	inv.Disks = distinct(p.disks(ctx, sp))
 	if m.Form == hw.Laptop {
 		if b, ok := darwinBattery(p.out(ctx, "ioreg", "-rln", "AppleSmartBattery", "-w0"), sp["SPPowerDataType"]); ok {
 			inv.Batteries = append(inv.Batteries, b)

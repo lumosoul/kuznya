@@ -18,6 +18,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -92,6 +93,19 @@ func runCommand(ctx context.Context, name string, args ...string) ([]byte, error
 func stableID(kind string, parts ...string) string {
 	h := sha256.Sum256([]byte("kuznya/" + kind + "/" + strings.Join(parts, "\x00")))
 	return kind + "-" + hex.EncodeToString(h[:5])
+}
+
+// distinct разводит одинаковые накопители, которые не назвали серийных
+// номеров: иначе замер одного достался бы и другому.
+func distinct(disks []hw.Disk) []hw.Disk {
+	seen := map[string]int{}
+	for i := range disks {
+		id := disks[i].ID
+		if seen[id]++; seen[id] > 1 {
+			disks[i].ID = stableID("disk", id, strconv.Itoa(seen[id]))
+		}
+	}
+	return disks
 }
 
 func firstNonEmpty(s ...string) string {

@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# Новая правка отменяет проверку прежней.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     name: ${{ matrix.os }}
