@@ -12,6 +12,7 @@ const result = await build({
   external: ['*.woff2'], legalComments: 'none', metafile: true, logLevel: 'warning',
 });
 await cp('src/index.html', 'dist/index.html');
+await cp('src/boot.js', 'dist/boot.js');
 await cp('src/icon.svg', 'dist/icon.svg');
 for (const f of ['tektur.woff2', 'golos.woff2', 'draft.woff2']) await cp(`src/fonts/${f}`, `dist/fonts/${f}`);
 // Лицензии того, что попало в сборку.

@@ -41,7 +41,8 @@ async function open(t, machine, { width = 1440, height = 900, args = [], media, 
   return p;
 }
 const text = (p, sel) => p.eval(`document.querySelector(${JSON.stringify(sel)})?.innerText ?? ''`);
-const clean = p => assert.deepEqual(p.errors, [], 'ошибки на странице');
+// Сорванную загрузку окно повторяет само, поэтому ошибкой она не считается.
+const clean = p => assert.deepEqual(p.errors.filter(e => !e.includes('ERR_NO_BUFFER_SPACE')), [], 'ошибки на странице');
 /** Служебные слова в тексте означают, что показаны несуществующие данные. */
 const sane = (s, what) => assert.doesNotMatch(s, /undefined|NaN|null|Infinity|\[object/, what);
 
@@ -172,6 +173,16 @@ test('без WebGL окно остаётся полезным', { timeout: 60000
   assert.match(await text(p, '.panel'), /GeForce RTX 4070/);
   assert.equal(await p.eval(`[...document.querySelectorAll('.tag')].every(t => t.getBoundingClientRect().width > 80)`), true);
   await p.shot(join(SHOTS, 'flat.png'));
+});
+
+test('сорванная загрузка повторяется', { timeout: 60000 }, async t => {
+  const app = await kuznya(demo, {}, ['-machine', 'desktop']);
+  const p = await chrome.page();
+  t.after(async () => { await p.close(); app.stop(); await app.exited; });
+  await p.breakLoads('/app.js', 3);
+  await p.open(app.url);
+  await p.wait('document.querySelectorAll(".tag").length > 0', 30000, 'окно после трёх обрывов');
+  assert.equal(p.errors.filter(e => e.includes('/app.js')).length, 3);
 });
 
 // Настоящая программа на настоящем компьютере: осмотр, данные, выход.

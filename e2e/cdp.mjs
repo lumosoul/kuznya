@@ -75,6 +75,15 @@ class Page {
     await this.resize(this.size.width, this.size.height);
     await this.send('Page.navigate', { url });
   }
+  /** Обрывает первые n загрузок файла, дальше пропускает. */
+  async breakLoads(path, n) {
+    this.root.on(m => {
+      if (m.sessionId !== this.session || m.method !== 'Fetch.requestPaused') return;
+      const { requestId } = m.params;
+      (n-- > 0 ? this.send('Fetch.failRequest', { requestId, errorReason: 'ConnectionAborted' }) : this.send('Fetch.continueRequest', { requestId })).catch(() => {});
+    });
+    await this.send('Fetch.enable', { patterns: [{ urlPattern: '*' + path }] });
+  }
   close() { return this.root.send('Target.closeTarget', { targetId: this.target }).catch(() => {}); }
   resize(width, height, scale = 1) { return this.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false }); }
   media(features) { return this.send('Emulation.setEmulatedMedia', { features }); }
