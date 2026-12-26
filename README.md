@@ -12,10 +12,13 @@
 | **macOS** 13 и новее | [**Kuznya.pkg**](https://github.com/lumosoul/kuznya/releases/latest/download/Kuznya.pkg) | открыть файл, нажать «Продолжить» и «Установить», ввести пароль от Mac |
 | **Ubuntu, Debian, Mint** | [**kuznya-amd64.deb**](https://github.com/lumosoul/kuznya/releases/latest/download/kuznya-amd64.deb) | открыть файл и нажать «Установить» |
 | **Fedora, openSUSE** | [**kuznya-x86_64.rpm**](https://github.com/lumosoul/kuznya/releases/latest/download/kuznya-x86_64.rpm) | открыть файл и нажать «Установить» |
+| **Arch, CachyOS** и другие | [команда ниже](#установка-одной-командой) | вставить её в терминал |
 
 Настраивать ничего не нужно, ярлык появится сам: в Windows на рабочем столе и в
 меню «Пуск», в macOS в «Программах», в Linux в меню программ. В Windows и macOS
 «Кузня» после установки сразу откроется.
+
+### Установка одной командой
 
 В Linux и macOS можно поставить и одной командой в терминале, без прав
 администратора. В macOS так не будет и предупреждения о разработчике:

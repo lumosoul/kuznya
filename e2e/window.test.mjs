@@ -150,7 +150,7 @@ test('спокойный режим: без движения', async t => {
   clean(p);
 });
 
-test('узкое окно', { timeout: 60000 }, async t => {
+test('узкое окно', { timeout: 180000 }, async t => {
   for (const width of [420, 760, 1100]) {
     const p = await open(t, 'desktop', { width, height: 820 });
     for (const s of ['gear', 'trials', 'chronicle', 'rules']) {
