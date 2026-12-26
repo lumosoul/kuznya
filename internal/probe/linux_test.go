@@ -458,6 +458,20 @@ func TestLinuxUSBDisk(t *testing.T) {
 	}
 }
 
+// Корень, смонтированный самим ядром: имени /dev/root среди дисков нет.
+func TestLinuxKernelRoot(t *testing.T) {
+	files := map[string]string{"proc/cpuinfo": "processor\t: 0\nmodel name\t: AMD EPYC 9V74", "sys/block/sda/size": "314572800", "sys/block/sda/device/model": "Virtual Disk", "sys/block/sda/queue/rotational": "1", "sys/block/sda/removable": "0",
+		"sys/block/sda/sda1/partition": "1", "sys/block/sda/sda13/partition": "13", "sys/class/block/sda13": "->../../block/sda/sda13", "sys/dev/block/8:1": "->../../block/sda/sda1", "sys/dev/block/8:13": "->../../block/sda/sda13",
+		"proc/self/mountinfo": "28 1 8:1 / / rw,relatime shared:1 - ext4 /dev/root rw,discard\n52 28 8:13 / /boot rw,relatime shared:84 - ext4 /dev/sda13 rw,discard"}
+	inv, err := newLinuxProbe(tree(t, files), commands(nil)).Inventory(t.Context())
+	if err != nil || len(inv.Disks) != 1 {
+		t.Fatalf("%+v, %v", inv.Disks, err)
+	}
+	if d := inv.Disks[0]; len(d.Mounts) != 2 || d.Mounts[0].Path != "/" || !d.System {
+		t.Errorf("корень не найден: %+v", d)
+	}
+}
+
 // SSD, у которого остаток ресурса лежит в неизвестном службе сыром значении.
 func TestLinuxPartialSmart(t *testing.T) {
 	files := map[string]string{"proc/cpuinfo": "processor\t: 0\nmodel name\t: Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz", "sys/block/sda/size": "976773168", "sys/block/sda/device/model": "WDC WDS500G2B0A", "sys/block/sda/queue/rotational": "0", "sys/block/sda/removable": "0"}

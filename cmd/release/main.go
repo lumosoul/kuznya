@@ -1,11 +1,16 @@
-// Команда release собирает готовые к раздаче архивы для всех систем. Работает
-// на любой из них и ничего, кроме Go, не требует. Чтобы приложение для macOS
-// получилось подписанным, нужна ещё codesign (есть на каждом Mac) или rcodesign.
+// Команда release собирает всё, что раздаётся пользователям: установщики и
+// архивы для запуска без установки.
 //
 //	go run ./cmd/release -version 1.0.0
 //
+// Архивам и пакетам Linux хватает Go. Для остального нужны программы:
+// makensis — для установщика Windows, codesign и pkgbuild (есть на каждом
+// Mac) — для подписи и установщика macOS. Чего нет, то пропускается; с ключом
+// -full сборка в таком случае прерывается.
+//
 // Для macOS собирается одно приложение на оба вида процессоров, для Windows —
-// две программы: с окном и для командной строки.
+// две программы: с окном и для командной строки. Версии в именах файлов нет,
+// чтобы ссылка на последний выпуск никогда не менялась.
 package main
 
 import (
@@ -40,44 +45,126 @@ type file struct {
 func main() {
 	log.SetFlags(0)
 	version := flag.String("version", "1.0.0", "версия программы")
-	out := flag.String("out", "dist", "куда сложить архивы")
+	out := flag.String("out", "dist", "куда сложить файлы")
+	full := flag.Bool("full", false, "прерваться, если какой-то установщик собрать нечем")
 	flag.Parse()
 	check(os.MkdirAll(*out, 0o755))
 	tmp, err := os.MkdirTemp("", "kuznya-release-")
 	check(err)
 	defer os.RemoveAll(tmp)
-	b := builder{version: *version, tmp: tmp}
+	if v := []byte(`"ProductVersion": "` + *version + `"`); !bytes.Contains(read("packaging/windows/winres.json"), v) {
+		log.Fatalf("в packaging/windows/winres.json другая версия, не %s: поправьте её и пересоберите ресурсы", *version)
+	}
+	b := builder{version: *version, tmp: tmp, out: *out, full: *full}
 	licenses := file{name: "ЛИЦЕНЗИИ.txt", data: read("web/dist/licenses.txt")}
 
 	for _, arch := range []string{"amd64", "arm64"} {
-		b.save(*out, "linux-"+arch+".tar.gz", []file{
-			{"kuznya", b.build("linux", arch, ""), true},
+		linux := b.build("linux", arch, "")
+		b.save("linux-"+arch+".tar.gz", []file{
+			{"kuznya", linux, true},
 			{"install.sh", read("packaging/linux/install.sh"), true},
 			{"kuznya.svg", read("web/src/icon.svg"), false},
 			{"ЧИТАЙ.txt", read("packaging/linux/ЧИТАЙ.txt"), false},
 			licenses,
 		})
-		b.save(*out, "windows-"+arch+".zip", []file{
-			{"Kuznya.exe", b.build("windows", arch, "-H=windowsgui"), true},
-			{"kuznya-cli.exe", b.build("windows", arch, ""), true},
+		b.packages(arch, linux)
+		gui, cli := b.build("windows", arch, "-H=windowsgui"), b.build("windows", arch, "")
+		b.put("windows/"+arch+"/Kuznya.exe", gui)
+		b.put("windows/"+arch+"/kuznya-cli.exe", cli)
+		b.save("windows-"+arch+".zip", []file{
+			{"Kuznya.exe", gui, true},
+			{"kuznya-cli.exe", cli, true},
 			{"ЧИТАЙ.txt", crlf(read("packaging/windows/ЧИТАЙ.txt")), false},
 			{licenses.name, crlf(licenses.data), false},
 		})
 	}
+	b.setup(licenses)
 	universal := fat(b.build("darwin", "amd64", ""), b.build("darwin", "arm64", ""))
 	plist := strings.ReplaceAll(string(read("packaging/macos/Info.plist")), "{{версия}}", *version)
 	plist = strings.ReplaceAll(plist, "{{macOS}}", minMacOS(universal))
-	b.save(*out, "macos.zip", append(b.sign([]file{
+	app := b.sign([]file{
 		{"Kuznya.app/Contents/Info.plist", []byte(plist), false},
 		{"Kuznya.app/Contents/MacOS/kuznya", universal, true},
 		{"Kuznya.app/Contents/Resources/kuznya.icns", icns("packaging/icon"), false},
-	}), file{"ЧИТАЙ.txt", read("packaging/macos/ЧИТАЙ.txt"), false}, licenses))
+	})
+	b.save("macos.zip", append(app, file{"ЧИТАЙ.txt", read("packaging/macos/ЧИТАЙ.txt"), false}, licenses))
+	b.pkg(minMacOS(universal))
+	b.write("install.sh", read("install.sh"))
 	check(os.WriteFile(filepath.Join(*out, "SHA256SUMS"), []byte(strings.Join(b.sums, "")), 0o644))
 }
 
 type builder struct {
-	version, tmp string
-	sums         []string
+	version, tmp, out string
+	full              bool
+	sums              []string
+}
+
+// put кладёт файл во временную папку, откуда его возьмут сборщики установщиков.
+func (b *builder) put(name string, data []byte) string {
+	p := filepath.Join(b.tmp, filepath.FromSlash(name))
+	check(os.MkdirAll(filepath.Dir(p), 0o755))
+	check(os.WriteFile(p, data, 0o755))
+	return p
+}
+
+// has проверяет, есть ли нужная программа.
+func (b *builder) has(tool, what string) bool {
+	if _, err := exec.LookPath(tool); err == nil {
+		return true
+	}
+	if b.full {
+		log.Fatalf("%s: нет программы %s", what, tool)
+	}
+	log.Printf("%s: пропущено, нет программы %s", what, tool)
+	return false
+}
+
+func (b *builder) command(env []string, name string, args ...string) {
+	cmd := exec.Command(name, args...)
+	cmd.Env = append(os.Environ(), env...)
+	if text, err := cmd.CombinedOutput(); err != nil {
+		log.Fatalf("%s: %v\n%s", name, err, text)
+	}
+}
+
+const nfpm = "github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2"
+
+// packages собирает пакеты .deb и .rpm.
+func (b *builder) packages(arch string, program []byte) {
+	dir := filepath.Dir(b.put("linux/"+arch+"/kuznya", program))
+	env := []string{"KUZNYA_ARCH=" + arch, "KUZNYA_VERSION=" + b.version, "KUZNYA_FILES=" + dir}
+	for kind, title := range map[string]string{"deb": arch, "rpm": map[string]string{"amd64": "x86_64", "arm64": "aarch64"}[arch]} {
+		p := filepath.Join(dir, "kuznya."+kind)
+		b.command(env, "go", "run", nfpm, "package", "-f", "packaging/linux/nfpm.yaml", "-p", kind, "-t", p)
+		b.write("kuznya-"+title+"."+kind, read(p))
+	}
+}
+
+// setup собирает установщик Windows: один на оба вида процессоров.
+func (b *builder) setup(licenses file) {
+	if !b.has("makensis", "установщик Windows") {
+		return
+	}
+	b.put("windows/kuznya.ico", ico("packaging/icon"))
+	b.put("windows/"+licenses.name, crlf(licenses.data))
+	p := filepath.Join(b.tmp, "Kuznya-Setup.exe")
+	b.command(nil, "makensis", "-V2", "-WX", "-DVERSION="+b.version, "-DOUT="+p, "-DFILES="+filepath.Join(b.tmp, "windows"), "packaging/windows/setup.nsi")
+	b.write("Kuznya-Setup.exe", read(p))
+}
+
+// pkg собирает установщик macOS из уже подписанного приложения.
+func (b *builder) pkg(minimum string) {
+	if !b.has("pkgbuild", "установщик macOS") {
+		return
+	}
+	root, part, whole := filepath.Join(b.tmp, "root"), filepath.Join(b.tmp, "app.pkg"), filepath.Join(b.tmp, "Kuznya.pkg")
+	check(os.MkdirAll(filepath.Join(root, "Applications"), 0o755))
+	b.command(nil, "ditto", filepath.Join(b.tmp, "macos", "Kuznya.app"), filepath.Join(root, "Applications", "Kuznya.app"))
+	b.command(nil, "pkgbuild", "--root", root, "--install-location", "/", "--component-plist", "packaging/macos/component.plist",
+		"--scripts", "packaging/macos/scripts", "--identifier", "ru.kuznya.app", "--version", b.version, "--ownership", "recommended", part)
+	about := strings.NewReplacer("{{версия}}", b.version, "{{macOS}}", minimum).Replace(string(read("packaging/macos/distribution.xml")))
+	b.command(nil, "productbuild", "--distribution", b.put("distribution.xml", []byte(about)), "--package-path", b.tmp, whole)
+	b.write("Kuznya.pkg", read(whole))
 }
 
 func (b *builder) build(goos, arch, link string) []byte {
@@ -120,17 +207,17 @@ func (b *builder) sign(app []file) []file {
 		}))
 		return out
 	}
-	log.Print("приложение для macOS не подписано: нет ни codesign, ни rcodesign")
+	b.has("codesign", "подпись приложения macOS")
 	return app
 }
 
 // save пишет архив: zip для Windows и macOS, tar.gz для Linux.
-func (b *builder) save(dir, suffix string, files []file) {
-	name := "kuznya-" + b.version + "-" + suffix
+func (b *builder) save(suffix string, files []file) {
+	name := "kuznya-" + suffix
 	sort.SliceStable(files, func(i, j int) bool { return files[i].name < files[j].name })
 	root, now := "", time.Now().Truncate(time.Second)
 	if !strings.HasSuffix(suffix, "macos.zip") {
-		root = "kuznya-" + b.version
+		root = "kuznya"
 	}
 	var buf bytes.Buffer
 	mode := func(f file) os.FileMode {
@@ -161,9 +248,14 @@ func (b *builder) save(dir, suffix string, files []file) {
 		check(t.Close())
 		check(g.Close())
 	}
-	check(os.WriteFile(filepath.Join(dir, name), buf.Bytes(), 0o644))
-	b.sums = append(b.sums, fmt.Sprintf("%x  %s\n", sha256.Sum256(buf.Bytes()), name))
-	log.Printf("%s: %.1f МБ", name, float64(buf.Len())/1e6)
+	b.write(name, buf.Bytes())
+}
+
+// write складывает готовый файл к остальным и записывает его контрольную сумму.
+func (b *builder) write(name string, data []byte) {
+	check(os.WriteFile(filepath.Join(b.out, name), data, 0o644))
+	b.sums = append(b.sums, fmt.Sprintf("%x  %s\n", sha256.Sum256(data), name))
+	log.Printf("%s: %.1f МБ", name, float64(len(data))/1e6)
 }
 
 // fat склеивает программы для разных процессоров в одну: macOS сама выберет
@@ -214,6 +306,22 @@ func icns(dir string) []byte {
 	_, err := io.Copy(out, &body)
 	check(err)
 	return out.Bytes()
+}
+
+// ico собирает значок Windows из готовых картинок.
+func ico(dir string) []byte {
+	sizes := []int{16, 24, 32, 48, 64, 256}
+	var head, body bytes.Buffer
+	put := func(v any) { check(binary.Write(&head, binary.LittleEndian, v)) }
+	put([]uint16{0, 1, uint16(len(sizes))})
+	for _, n := range sizes {
+		p := read(filepath.Join(dir, fmt.Sprintf("%d.png", n)))
+		put([]uint8{uint8(n), uint8(n), 0, 0}) // 256 записывается нулём
+		put([]uint16{1, 32})
+		put([]uint32{uint32(len(p)), uint32(6 + 16*len(sizes) + body.Len())})
+		body.Write(p)
+	}
+	return append(head.Bytes(), body.Bytes()...)
 }
 
 func crlf(b []byte) []byte { return bytes.ReplaceAll(b, []byte("\n"), []byte("\r\n")) }

@@ -234,6 +234,24 @@ func TestMacIntel(t *testing.T) {
 	}
 }
 
+// Виртуальная машина: контроллера у диска нет, вид памяти неизвестен.
+func TestMacVirtual(t *testing.T) {
+	const prof = `{"SPHardwareDataType":[{"machine_name":"Apple Virtual Machine 1"}],"SPMemoryDataType":[{"dimm_manufacturer":"unknown","dimm_type":"unknown","SPMemoryDataType":"7 GB"}],"SPNVMeDataType":[],"SPSerialATADataType":[],
+	 "SPStorageDataType":[{"_name":"Macintosh HD - Data","bsd_name":"disk3s5","file_system":"APFS","free_space_in_bytes":100000000000,"mount_point":"/System/Volumes/Data","physical_drive":{"device_name":"VirtIO Block Media","is_internal_disk":"yes","medium_type":"ssd","protocol":"PCI-Express"},"size_in_bytes":300000000000},
+	  {"_name":"Macintosh HD","bsd_name":"disk3s1s1","file_system":"APFS","free_space_in_bytes":100000000000,"mount_point":"/","physical_drive":{"device_name":"VirtIO Block Media","is_internal_disk":"yes","medium_type":"ssd","protocol":"PCI-Express"},"size_in_bytes":300000000000},
+	  {"_name":"Образ","mount_point":"/Volumes/Y","physical_drive":{"device_name":"Disk Image","is_internal_disk":"no"},"size_in_bytes":1}]}`
+	inv, err := newDarwinProbe(commands(map[string]string{"sysctl hw machdep": "hw.model: VirtualMac2,1\nhw.memsize: 7516192768\nmachdep.cpu.brand_string: Apple M1 (Virtual)", "system_profiler": prof})).Inventory(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d := inv.Disks; len(d) != 1 || !d[0].System || len(d[0].Mounts) != 2 || d[0].Kind != hw.SATASSD {
+		t.Errorf("%+v", d)
+	}
+	if inv.RAM.Type != "" || inv.RAM.Modules[0].Type != "" {
+		t.Errorf("вид памяти: %+v", inv.RAM)
+	}
+}
+
 func TestMacSample(t *testing.T) {
 	vm := "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                               10000.\nPages active:                            262144.\nPages inactive:                          200000.\nPages speculative:                          500.\nPages wired down:                        131072.\n\"Translation faults\":                 90000000.\nPages occupied by compressor:            131072.\n"
 	p := newDarwinProbe(commands(map[string]string{

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+	<title>Кузня</title>
+	<options customize="never" require-scripts="false" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>
+	<domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+	<volume-check>
+		<allowed-os-versions>
+			<os-version min="{{macOS}}"/>
+		</allowed-os-versions>
+	</volume-check>
+	<choices-outline>
+		<line choice="app"/>
+	</choices-outline>
+	<choice id="app" title="Кузня">
+		<pkg-ref id="ru.kuznya.app"/>
+	</choice>
+	<pkg-ref id="ru.kuznya.app" version="{{версия}}" onConclusion="none">app.pkg</pkg-ref>
+</installer-gui-script>

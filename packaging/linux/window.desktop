@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Кузня
+Comment=Окно «Кузни» в Wayland: браузер сам составляет его имя, а по имени файла рабочий стол находит значок
+Exec=/usr/bin/kuznya
+Icon=kuznya
+Terminal=false
+NoDisplay=true

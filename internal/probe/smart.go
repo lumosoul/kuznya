@@ -49,7 +49,17 @@ func parseNVMeLog(b []byte) (hw.Smart, bool) {
 		s.HotMin = hw.Num(binary.LittleEndian.Uint32(b[192:]) + binary.LittleEndian.Uint32(b[196:]))
 	}
 	nvmeWarning(&s, b[0])
+	if silent(s) {
+		return hw.NoSmart(), false
+	}
 	return s, true
+}
+
+// silent узнаёт накопитель, который отвечает, но счётчиков не ведёт: так
+// делают диски облачных виртуальных машин. Настоящий хотя бы раз включали, и
+// нулевой запас блоков при нетронутом ресурсе у него невозможен.
+func silent(s hw.Smart) bool {
+	return s.Spare == 0 && s.LifeLeft == 100 && s.PowerCycles == 0 && !(s.Written > 0) && s.Warning == ""
 }
 
 func nvmeWarning(s *hw.Smart, w byte) {
@@ -367,6 +377,9 @@ func parseSmartctl(b []byte) (hw.Smart, int, bool) {
 		s.PowerCycles, s.Hours, s.UnsafeShutdowns = hw.Num(n.Cycles), hw.Num(n.Hours), hw.Num(n.Unsafe)
 		s.MediaErrors, s.HotMin = hw.Num(n.Media), hw.Num(n.Warn+n.Crit)
 		nvmeWarning(&s, byte(n.Critical))
+		if silent(s) {
+			return hw.NoSmart(), rpm, false
+		}
 	case d.ATA != nil:
 		var attrs []ataAttr
 		for _, a := range d.ATA.Table {
@@ -467,6 +480,9 @@ func parseUDisksNVMe(b []byte) (hw.Smart, bool) {
 		return hw.None
 	}
 	s.WarnC, s.CritC = kelvin("wctemp"), kelvin("cctemp")
+	if silent(s) {
+		return hw.NoSmart(), false
+	}
 	return s, true
 }
 

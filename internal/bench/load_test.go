@@ -12,8 +12,19 @@ import (
 
 func TestLoadRunsAndStops(t *testing.T) {
 	l := StartLoad(context.Background(), hw.CPU{}, Mixed)
-	time.Sleep(250 * time.Millisecond)
-	s := l.Stats()
+	// Приоритет у нагрузки низкий: пока процессор занят соседними тестами, до
+	// неё очередь доходит не сразу.
+	var s LoadStats
+	var done [numWorks]bool
+	mhz := false
+	for start := time.Now(); time.Since(start) < 20*time.Second && !(mhz && done == [numWorks]bool{true, true, true, true}); {
+		time.Sleep(250 * time.Millisecond)
+		s = l.Stats()
+		mhz = mhz || s.CoreMHz.Known()
+		for w, r := range s.Rate {
+			done[w] = done[w] || r > 0
+		}
+	}
 	from := time.Now()
 	l.Stop()
 	if time.Since(from) > 2*time.Second {
@@ -22,12 +33,12 @@ func TestLoadRunsAndStops(t *testing.T) {
 	if s.Errors != 0 {
 		t.Errorf("ошибок вычислений: %d", s.Errors)
 	}
-	for w, r := range s.Rate {
-		if r <= 0 {
+	for w, ok := range done {
+		if !ok {
 			t.Errorf("%s: работа не выполнялась", Works[w].Name)
 		}
 	}
-	if !s.CoreMHz.Known() {
+	if !mhz {
 		t.Error("частота не измерена")
 	}
 }

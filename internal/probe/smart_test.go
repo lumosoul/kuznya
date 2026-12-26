@@ -54,6 +54,15 @@ func TestNVMeLog(t *testing.T) {
 	if _, ok := parseNVMeLog(make([]byte, 512)); ok {
 		t.Error("пустая страница принята за данные")
 	}
+	// Диск облачной виртуальной машины: температура есть, остальное нули.
+	cloud := make([]byte, 512)
+	binary.LittleEndian.PutUint16(cloud[1:], 323)
+	if s, ok := parseNVMeLog(cloud); ok || s.Spare.Known() {
+		t.Errorf("пустые счётчики приняты за износ: %+v", s)
+	}
+	if s, ok := parseUDisksNVMe([]byte(`{"data":[{"avail_spare":{"type":"y","data":0},"spare_thresh":{"type":"y","data":0},"percent_used":{"type":"y","data":0},"total_data_read":{"type":"t","data":0},"total_data_written":{"type":"t","data":0},"power_cycles":{"type":"t","data":0}}]}`)); ok || s.Spare.Known() {
+		t.Errorf("пустые счётчики UDisks2 приняты за износ: %+v", s)
+	}
 	if _, ok := parseNVMeLog(nil); ok {
 		t.Error("отсутствие ответа принято за данные")
 	}

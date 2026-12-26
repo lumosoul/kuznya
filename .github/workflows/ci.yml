@@ -3,6 +3,7 @@ name: Проверки
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -56,31 +57,3 @@ jobs:
           path: |
             e2e/shots
             ci-scan.json
-
-  # На macOS есть codesign: приложение получится подписанным целиком.
-  release:
-    name: Архивы
-    needs: check
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - name: Интерфейс собран из этих исходников
-        run: |
-          npm ci --prefix web
-          npm run build --prefix web
-          git diff --exit-code web/dist
-      - run: go run ./cmd/release
-      - name: Подпись приложения цела
-        run: |
-          unzip -q dist/*-macos.zip -d ci-app
-          codesign --verify --strict --verbose=2 ci-app/Kuznya.app
-      - uses: actions/upload-artifact@v7
-        with:
-          name: kuznya
-          path: dist

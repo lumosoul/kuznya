@@ -1034,6 +1034,13 @@ func (p *linuxProbe) mounts() map[string][]hw.Mount {
 				src = "/" + r
 			}
 		}
+		// Корень, который смонтировало само ядро, назван /dev/root. Настоящее
+		// имя раздела находится по его номеру.
+		if !p.exists("/sys/class/block/" + filepath.Base(src)) {
+			if t, err := os.Readlink(p.path("/sys/dev/block/" + lf[2])); err == nil {
+				src = "/dev/" + filepath.Base(t)
+			}
+		}
 		for _, disk := range p.parents(filepath.Base(src), 0) {
 			m := hw.Mount{Path: path, FS: rf[0]}
 			if t, f, ok := p.statfs(path); ok {

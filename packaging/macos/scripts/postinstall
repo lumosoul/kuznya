@@ -1,0 +1,10 @@
+#!/bin/sh
+# Сразу открывает программу у того, кто её ставил. Установщик работает от
+# имени root, поэтому запуск передаётся вошедшему пользователю.
+user=$(/usr/bin/stat -f %Su /dev/console)
+[ "$user" = root ] && exit 0
+id=$(/usr/bin/id -u "$user")
+# Сбор статистики в фоне, если он был включён, продолжает новая версия.
+/bin/launchctl kickstart "gui/$id/ru.kuznya.collect" 2>/dev/null
+[ -n "$COMMAND_LINE_INSTALL" ] || /bin/launchctl asuser "$id" /usr/bin/sudo -u "$user" /usr/bin/open /Applications/Kuznya.app
+exit 0

@@ -278,6 +278,9 @@ func darwinRAM(l []map[string]any, chip string) hw.RAM {
 				Maker: memMaker(str(d, "dimm_manufacturer")), Part: memPart(str(d, "dimm_part_number"))})
 		}
 		if t := str(g, "dimm_type"); t != "" { // чипы Apple: память в корпусе процессора
+			if t == "unknown" { // так отвечает виртуальная машина
+				t = ""
+			}
 			r.Type, r.Soldered, apple = t, true, true
 			sz := parseSize(str(g, "SPMemoryDataType"))
 			r.Modules = append(r.Modules, hw.Module{Slot: "В корпусе чипа", Size: sz, Type: t, Maker: memMaker(str(g, "dimm_manufacturer")), RatedMTs: hw.None, ActualMTs: hw.None})
@@ -348,6 +351,21 @@ func (p *darwinProbe) disks(ctx context.Context, sp map[string][]map[string]any)
 	for _, c := range sp["SPSerialATADataType"] {
 		for _, d := range items(c) {
 			add(d, "SATA", hw.Link{SATA: float64(posNum(strings.Fields(str(c, "spsata_negotiatedlinkspeed") + " 0")[0]).Or(0))})
+		}
+	}
+	// Диск виртуальной машины система показывает только через его разделы.
+	for _, v := range sp["SPStorageDataType"] {
+		pd, _ := v["physical_drive"].(map[string]any)
+		if name := str(pd, "device_name"); len(out) == 0 && name != "" && str(pd, "is_internal_disk") == "yes" {
+			x := hw.Disk{Device: "/dev/disk0", Model: name, Bus: str(pd, "protocol"), Kind: hw.SATASSD, Smart: hw.NoSmart(), Mounts: []hw.Mount{}}
+			if strings.EqualFold(str(pd, "medium_type"), "rotational") {
+				x.Kind = hw.HDD
+			}
+			if f, ok := v["size_in_bytes"].(float64); ok {
+				x.Size = int64(f)
+			}
+			x.ID = stableID("disk", x.Model, "", strconv.FormatInt(x.Size, 10))
+			out = append(out, x)
 		}
 	}
 	pools := map[string]bool{}

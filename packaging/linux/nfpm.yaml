@@ -1,0 +1,28 @@
+# Пакеты .deb и .rpm. Собирает их cmd/release, он же подставляет переменные.
+name: kuznya
+arch: ${KUZNYA_ARCH}
+version: ${KUZNYA_VERSION}
+section: utils
+umask: 0o022
+priority: optional
+maintainer: lumosoul <97425822+lumosoul@users.noreply.github.com>
+homepage: https://github.com/lumosoul/kuznya
+description: |-
+  Кузня: компьютер как снаряжение героя
+  Измеряет мощность деталей, ищет износ, ведёт статистику и испытывает
+  железо под нагрузкой. Редкость и класс зависят только от места модели на
+  рынке, состояние только от сравнения с новым экземпляром.
+recommends:
+  - udisks2
+contents:
+  - { src: "${KUZNYA_FILES}/kuznya", dst: /usr/bin/kuznya, expand: true, file_info: { mode: 0755 } }
+  - { src: packaging/linux/kuznya.desktop, dst: /usr/share/applications/kuznya.desktop }
+  - { src: packaging/linux/window.desktop, dst: /usr/share/applications/chrome-127.0.0.1__enter-Default.desktop }
+  - { src: packaging/linux/window.desktop, dst: /usr/share/applications/chromium-127.0.0.1__enter-Default.desktop }
+  - { src: packaging/linux/window.desktop, dst: /usr/share/applications/msedge-127.0.0.1__enter-Default.desktop }
+  - { src: packaging/linux/window.desktop, dst: /usr/share/applications/brave-127.0.0.1__enter-Default.desktop }
+  - { src: packaging/linux/window.desktop, dst: /usr/share/applications/vivaldi-127.0.0.1__enter-Default.desktop }
+  - { src: web/src/icon.svg, dst: /usr/share/icons/hicolor/scalable/apps/kuznya.svg }
+  - { src: packaging/icon/256.png, dst: /usr/share/icons/hicolor/256x256/apps/kuznya.png }
+  - { src: packaging/icon/48.png, dst: /usr/share/icons/hicolor/48x48/apps/kuznya.png }
+  - { src: web/dist/licenses.txt, dst: /usr/share/doc/kuznya/copyright }

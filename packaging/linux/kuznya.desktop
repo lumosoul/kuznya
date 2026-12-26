@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Кузня
+Comment=Редкость, класс и состояние деталей компьютера
+Exec=/usr/bin/kuznya
+Icon=kuznya
+Categories=System;Monitor;HardwareSettings;
+Keywords=kuznya;hardware;benchmark;износ;испытание;железо;
+Terminal=false
+StartupWMClass=kuznya
